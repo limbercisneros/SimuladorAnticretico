@@ -68,7 +68,7 @@
               min="${config.minimo}"
               max="${maximo}"
               step="${config.paso}"
-              class="w-16 sm:w-20 h-7 px-1 rounded-lg text-right text-[11px] sm:text-[12px] font-bold tabular-nums outline-none border focus:ring-1"
+              class="w-20 h-8 sm:h-7 px-1.5 rounded-lg text-right text-[12px] font-bold tabular-nums outline-none border focus:ring-1"
               style="background: var(--surface-2); border-color: var(--border); color: var(--text); --tw-ring-color: var(--accent)"
             />
             ${config.sufijo ? `<span class="text-[9.5px] sm:text-[10px]" style="color: var(--text-subtle)">${config.sufijo}</span>` : ''}
@@ -129,7 +129,7 @@
 
       <aside
         id="panel-barra-lateral"
-        class="contenedor-barra-lateral fixed top-0 bottom-0 left-0 z-50 w-[86vw] max-w-[320px] sm:w-80 flex flex-col justify-between border-r shadow-2xl lg:shadow-none transition-transform duration-300 ease-out -translate-x-full lg:translate-x-0"
+        class="contenedor-barra-lateral fixed top-0 bottom-0 left-0 z-50 h-[100dvh] w-[88vw] max-w-[330px] sm:w-80 flex flex-col justify-between border-r shadow-2xl lg:shadow-none transition-transform duration-300 ease-out -translate-x-full lg:translate-x-0"
         style="background: var(--sidebar-bg); border-color: var(--border)"
       >
         <div class="p-3.5 border-b flex items-center justify-between" style="border-color: var(--border)">
@@ -149,7 +149,7 @@
           <button
             type="button"
             id="boton-cerrar-movil"
-            class="lg:hidden w-8 h-8 rounded-lg grid place-items-center border text-[13px] active:scale-95"
+            class="lg:hidden w-9 h-9 rounded-lg grid place-items-center border text-[13px] active:scale-95"
             style="border-color: var(--border); color: var(--text-muted)"
             aria-label="Cerrar"
           >
@@ -181,12 +181,13 @@
               <div class="flex items-center gap-1 shrink-0">
                 <input
                   type="number"
+                  inputmode="decimal"
                   data-campo-directo="alquilerReferencia"
                   value="${estadoInicial.alquilerReferencia}"
                   min="0"
                   max="50000"
                   step="100"
-                  class="w-16 sm:w-20 h-6 px-1 rounded text-right text-[11px] sm:text-[11.5px] font-bold tabular-nums outline-none border focus:ring-1"
+                  class="w-20 h-8 sm:h-7 px-1.5 rounded text-right text-[11.5px] font-bold tabular-nums outline-none border focus:ring-1"
                   style="background: var(--surface); border-color: var(--border); color: var(--text); --tw-ring-color: var(--accent)"
                 />
                 <span class="text-[9.5px]" style="color: var(--text-subtle)">Bs/m</span>
@@ -206,12 +207,13 @@
               <div class="flex items-center gap-1 shrink-0">
                 <input
                   type="number"
+                  inputmode="decimal"
                   data-campo-directo="costosAdicionales"
                   value="${estadoInicial.costosAdicionales}"
                   min="0"
                   max="500000"
                   step="100"
-                  class="w-16 sm:w-20 h-6 px-1 rounded text-right text-[11px] sm:text-[11.5px] font-bold tabular-nums outline-none border focus:ring-1"
+                  class="w-20 h-8 sm:h-7 px-1.5 rounded text-right text-[11.5px] font-bold tabular-nums outline-none border focus:ring-1"
                   style="background: var(--surface); border-color: var(--border); color: var(--text); --tw-ring-color: var(--accent)"
                 />
                 <span class="text-[9.5px]" style="color: var(--text-subtle)">Bs</span>
@@ -223,11 +225,20 @@
           </div>
         </div>
 
-        <div class="p-3 border-t" style="border-color: var(--border)">
+        <div class="p-3 border-t space-y-2" style="border-color: var(--border)">
+          <button
+            type="button"
+            id="boton-aplicar-movil"
+            class="lg:hidden w-full h-9 rounded-lg text-[11.5px] font-bold flex items-center justify-center gap-1.5 active:scale-95"
+            style="background: var(--accent); color: var(--accent-contrast)"
+          >
+            <i class="fa-solid fa-check text-[11px]"></i>
+            Ver resultado
+          </button>
           <button
             type="button"
             id="boton-restablecer"
-            class="w-full h-8 rounded-lg border text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-all hover:bg-[var(--surface-hover)] active:scale-95"
+            class="w-full h-9 sm:h-8 rounded-lg border text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-all hover:bg-[var(--surface-hover)] active:scale-95"
             style="border-color: var(--border); color: var(--text-muted)"
           >
             <i class="fa-solid fa-arrow-rotate-left text-[10px]"></i>
@@ -308,7 +319,21 @@
 
     referencias.fondoMovil.addEventListener('click', () => alternarBarraLateralMovil(false));
     referencias.botonCerrarMovil.addEventListener('click', () => alternarBarraLateralMovil(false));
+    contenedor.querySelector('#boton-aplicar-movil').addEventListener('click', () => alternarBarraLateralMovil(false));
     referencias.botonRestablecer.addEventListener('click', alRestablecer);
+
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape' && referencias.panelLateral.classList.contains('translate-x-0')) {
+        alternarBarraLateralMovil(false);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1024) {
+        document.body.classList.remove('overflow-hidden');
+        referencias.fondoMovil.classList.add('hidden');
+      }
+    });
 
     sincronizarBarraLateral(estadoInicial);
   }
@@ -347,7 +372,7 @@
 
     referencias.botonesAtajos.forEach((boton) => {
       const coincide = Number(estado.mesSalida) === Number(boton.dataset.atajoSalida);
-      boton.className = `h-7 px-2 rounded-lg text-[10.5px] font-semibold border transition-all text-left truncate active:scale-95 ${
+      boton.className = `h-9 sm:h-7 px-2.5 sm:px-2 rounded-lg text-[11px] sm:text-[10.5px] font-semibold border transition-all text-left truncate active:scale-95 ${
         coincide
           ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]'
           : 'hover:bg-[var(--surface-hover)] text-[var(--text-muted)] border-[var(--border)]'
@@ -364,10 +389,12 @@
       referencias.fondoMovil.classList.remove('hidden');
       referencias.panelLateral.classList.remove('-translate-x-full');
       referencias.panelLateral.classList.add('translate-x-0');
+      document.body.classList.add('overflow-hidden');
     } else {
       referencias.fondoMovil.classList.add('hidden');
       referencias.panelLateral.classList.add('-translate-x-full');
       referencias.panelLateral.classList.remove('translate-x-0');
+      document.body.classList.remove('overflow-hidden');
     }
   }
 

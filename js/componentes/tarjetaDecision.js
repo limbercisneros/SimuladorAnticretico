@@ -36,9 +36,9 @@
         </div>
 
         <div class="my-1 flex flex-wrap items-baseline gap-2 sm:gap-3">
-          <div>
+          <div class="min-w-0">
             <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wide" style="color: var(--hero-muted)">${etiquetaResultado}</p>
-            <p class="text-[26px] xs:text-[32px] sm:text-[38px] font-black tracking-tight tabular-nums leading-none mt-0.5">
+            <p class="text-[24px] 2xs:text-[28px] xs:text-[32px] sm:text-[38px] font-black tracking-tight tabular-nums leading-none mt-1 break-words">
               ${valorResultado}
             </p>
           </div>

@@ -9,8 +9,8 @@
   function inicializarModalGuia(contenedor) {
     contenedor.innerHTML = `
       <div id="capa-modal-guia" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-sm">
-        <div class="panel-tarjeta max-w-[500px] w-full p-4 max-h-[85vh] overflow-y-auto barra-desplazamiento shadow-2xl">
-          <div class="flex items-center justify-between pb-2 border-b" style="border-color: var(--border)">
+        <div class="panel-tarjeta max-w-[500px] w-full p-4 sm:p-5 max-h-[90dvh] overflow-y-auto barra-desplazamiento shadow-2xl">
+          <div class="flex items-center justify-between pb-2.5 border-b" style="border-color: var(--border)">
             <div class="flex items-center gap-2">
               <span class="w-6 h-6 rounded-lg grid place-items-center text-[11px]" style="background: var(--info-bg); color: var(--info-text)">
                 <i class="fa-solid fa-circle-question"></i>
@@ -20,7 +20,7 @@
             <button
               type="button"
               id="boton-cerrar-guia-x"
-              class="w-7 h-7 rounded-full grid place-items-center text-[12px] hover:bg-[var(--surface-hover)] active:scale-95"
+              class="w-8 h-8 rounded-full grid place-items-center text-[13px] hover:bg-[var(--surface-hover)] active:scale-95"
               aria-label="Cerrar"
             >
               <i class="fa-solid fa-xmark"></i>
@@ -53,7 +53,7 @@
             <button
               type="button"
               id="boton-cerrar-guia-entendido"
-              class="px-3.5 py-1.5 rounded-lg text-[11px] font-bold active:scale-95"
+              class="w-full sm:w-auto px-4 py-2 sm:py-1.5 rounded-lg text-[11.5px] sm:text-[11px] font-bold active:scale-95"
               style="background: var(--accent); color: var(--accent-contrast)"
             >
               Entendido
@@ -69,6 +69,11 @@
     contenedor.querySelector('#boton-cerrar-guia-entendido').addEventListener('click', () => mostrarModalGuia(false));
     raizModal.addEventListener('click', (evento) => {
       if (evento.target === raizModal) {
+        mostrarModalGuia(false);
+      }
+    });
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape' && raizModal && raizModal.classList.contains('flex')) {
         mostrarModalGuia(false);
       }
     });

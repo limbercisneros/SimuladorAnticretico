@@ -50,29 +50,32 @@
                 Evalúa si puedes sostener la cuota completa, no solo el costo financiero.
               </p>
             </div>
-            <label class="flex items-center gap-1.5 text-[10.5px] font-semibold" style="color: var(--text-muted)">
-              Ingreso mensual
-              <input
-                type="number"
-                id="entrada-ingreso-mensual"
-                min="0"
-                step="100"
-                value="0"
-                class="w-24 h-7 px-1.5 rounded-lg text-right font-bold tabular-nums outline-none border"
-                style="background: var(--surface-2); border-color: var(--border); color: var(--text)"
-              />
-              <span class="text-[9.5px]" style="color: var(--text-subtle)">Bs/mes</span>
+            <label class="flex items-center justify-between sm:justify-start gap-1.5 w-full sm:w-auto text-[11px] sm:text-[10.5px] font-semibold" style="color: var(--text-muted)">
+              <span>Ingreso mensual</span>
+              <span class="flex items-center gap-1.5">
+                <input
+                  type="number"
+                  inputmode="decimal"
+                  id="entrada-ingreso-mensual"
+                  min="0"
+                  step="100"
+                  value="0"
+                  class="w-24 h-8 sm:h-7 px-2 sm:px-1.5 rounded-lg text-right font-bold tabular-nums outline-none border"
+                  style="background: var(--surface-2); border-color: var(--border); color: var(--text)"
+                />
+                <span class="text-[9.5px]" style="color: var(--text-subtle)">Bs/mes</span>
+              </span>
             </label>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3">
             <div class="p-3 rounded-xl border" style="background: var(--surface-2); border-color: var(--border)">
               <p class="text-[10px]" style="color: var(--text-subtle)">Cuota mensual requerida</p>
-              <p id="capacidad-cuota" class="mt-1 text-[19px] font-extrabold tabular-nums"></p>
+              <p id="capacidad-cuota" class="mt-1 text-[18px] sm:text-[19px] font-extrabold tabular-nums"></p>
             </div>
             <div class="p-3 rounded-xl border" style="background: var(--surface-2); border-color: var(--border)">
               <p class="text-[10px]" style="color: var(--text-subtle)">Ingreso restante tras cuota</p>
-              <p id="capacidad-restante" class="mt-1 text-[19px] font-extrabold tabular-nums"></p>
+              <p id="capacidad-restante" class="mt-1 text-[18px] sm:text-[19px] font-extrabold tabular-nums"></p>
             </div>
             <div class="p-3 rounded-xl border" style="background: var(--surface-2); border-color: var(--border)">
               <p class="text-[10px]" style="color: var(--text-subtle)">Estado</p>
@@ -92,8 +95,8 @@
           </div>
         </section>
 
-        <section class="panel-tarjeta overflow-hidden">
-          <div class="p-3.5 sm:p-4 border-b flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border)">
+        <section id="seccion-escenarios" class="panel-tarjeta overflow-hidden">
+          <div class="p-3.5 sm:p-4 border-b flex flex-wrap items-center justify-between gap-2.5" style="border-color: var(--border)">
             <div>
               <h2 class="text-[13px] font-bold">Comparación de escenarios</h2>
               <p class="text-[10px] mt-0.5" style="color: var(--text-subtle)">
@@ -103,13 +106,16 @@
             <button
               type="button"
               id="boton-guardar-escenario"
-              class="h-8 px-2.5 rounded-lg text-[10.5px] font-bold disabled:opacity-40"
+              class="w-full sm:w-auto h-9 sm:h-8 px-3 sm:px-2.5 rounded-lg text-[11px] sm:text-[10.5px] font-bold disabled:opacity-40 active:scale-95 transition-transform"
               style="background: var(--accent); color: var(--accent-contrast)"
             >
               <i class="fa-solid fa-plus mr-1"></i> Guardar escenario actual
             </button>
           </div>
-          <div class="overflow-x-auto barra-desplazamiento">
+
+          <div id="lista-tarjetas-escenarios" class="md:hidden divide-y" style="border-color: var(--border)"></div>
+
+          <div class="hidden md:block overflow-x-auto barra-desplazamiento">
             <table class="w-full min-w-[720px] text-left text-[10.5px] sm:text-[11px]">
               <thead style="background: var(--surface-2); color: var(--text-subtle)" class="text-[9px] uppercase tracking-wider">
                 <tr>
@@ -138,6 +144,8 @@
       barra: contenedor.querySelector('#capacidad-barra'),
       nota: contenedor.querySelector('#capacidad-nota'),
       botonGuardar: contenedor.querySelector('#boton-guardar-escenario'),
+      seccionEscenarios: contenedor.querySelector('#seccion-escenarios'),
+      listaEscenariosMovil: contenedor.querySelector('#lista-tarjetas-escenarios'),
       cuerpoEscenarios: contenedor.querySelector('#cuerpo-tabla-escenarios'),
     };
 
@@ -148,7 +156,7 @@
 
     referencias.botonGuardar.addEventListener('click', acciones.alGuardarEscenario);
 
-    referencias.cuerpoEscenarios.addEventListener('click', (evento) => {
+    referencias.seccionEscenarios.addEventListener('click', (evento) => {
       const botonQuitar = evento.target.closest('[data-quitar-escenario]');
       if (botonQuitar) {
         acciones.alQuitarEscenario(botonQuitar.dataset.quitarEscenario);
@@ -207,6 +215,34 @@
               }
             </td>
           </tr>
+        `;
+      })
+      .join('');
+
+    referencias.listaEscenariosMovil.innerHTML = listaEscenarios
+      .map((escenario, indice) => {
+        const esActual = indice === 0;
+        const ahorroPositivo = escenario.ahorroTotal >= 0;
+        return `
+          <article class="p-3.5 space-y-2 border-t first:border-t-0" style="border-color: var(--border); background: ${esActual ? 'var(--accent-soft)' : 'transparent'}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-bold text-[12px]">
+                ${escaparHtml(escenario.nombre)}${esActual ? '<span class="ml-1.5 text-[9.5px] font-semibold" style="color: var(--info-text)">ACTUAL</span>' : ''}
+              </div>
+              ${
+                !esActual
+                  ? `<button type="button" data-quitar-escenario="${escaparHtml(escenario.id)}" class="px-2 py-1 rounded border text-[10.5px] font-semibold" style="border-color: var(--danger-border); color: var(--danger-text)">Quitar</button>`
+                  : ''
+              }
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <div><span class="block text-[9.5px]" style="color: var(--text-subtle)">Monto / tasa</span><strong class="tabular-nums">${formatearMoneda(escenario.monto)} · ${escenario.tasaAnual}%</strong></div>
+              <div><span class="block text-[9.5px]" style="color: var(--text-subtle)">Permanencia</span><strong>${escenario.mesSalida} meses</strong></div>
+              <div><span class="block text-[9.5px]" style="color: var(--text-subtle)">Cuota</span><strong class="tabular-nums">${formatearMoneda(escenario.cuotaMensual)}</strong></div>
+              <div><span class="block text-[9.5px]" style="color: var(--text-subtle)">Ahorro vs. alquiler</span><strong class="tabular-nums" style="color: ${ahorroPositivo ? 'var(--success-text)' : 'var(--warning-text)'}">${ahorroPositivo ? '+' : '−'}${formatearMoneda(Math.abs(escenario.ahorroTotal))}</strong></div>
+              <div class="col-span-2"><span class="block text-[9.5px]" style="color: var(--text-subtle)">Efectivo al salir</span><strong class="tabular-nums">${formatearMoneda(escenario.recuperado)}</strong></div>
+            </div>
+          </article>
         `;
       })
       .join('');
