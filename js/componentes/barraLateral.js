@@ -54,9 +54,9 @@
 
     return `
       <div class="space-y-1">
-        <div class="flex items-center justify-between text-[11px] sm:text-[11.5px] font-semibold" style="color: var(--text-muted)">
-          <span class="flex items-center gap-1.5 truncate">
-            <i class="${config.icono} text-[10px]" style="color: var(--accent)"></i>
+        <div class="flex items-center justify-between gap-2 text-[13.5px] sm:text-[14px] font-bold" style="color: var(--text-muted)">
+          <span class="flex items-center gap-1.5 min-w-0">
+            <i class="${config.icono} text-[12px] shrink-0" style="color: var(--accent)"></i>
             <span class="truncate">${config.etiqueta}</span>
           </span>
           <div class="flex items-center gap-1 shrink-0">
@@ -68,10 +68,10 @@
               min="${config.minimo}"
               max="${maximo}"
               step="${config.paso}"
-              class="w-20 h-8 sm:h-7 px-1.5 rounded-lg text-right text-[12px] font-bold tabular-nums outline-none border focus:ring-1"
+              class="w-[88px] sm:w-24 h-8 px-2 rounded-lg text-right text-[14px] font-bold tabular-nums outline-none border focus:ring-1"
               style="background: var(--surface-2); border-color: var(--border); color: var(--text); --tw-ring-color: var(--accent)"
             />
-            ${config.sufijo ? `<span class="text-[9.5px] sm:text-[10px]" style="color: var(--text-subtle)">${config.sufijo}</span>` : ''}
+            ${config.sufijo ? `<span class="text-[12px] font-semibold" style="color: var(--text-subtle)">${config.sufijo}</span>` : ''}
           </div>
         </div>
         <input
@@ -112,10 +112,10 @@
 
     const configSalida = PARAMETROS_DESLIZANTES[3];
     const htmlDeslizadorSalida = `
-      <div class="p-2.5 rounded-xl border" style="background: var(--surface-2); border-color: var(--border)">
+      <div class="p-3 rounded-xl border" style="background: var(--surface-2); border-color: var(--border)">
         ${crearHtmlDeslizador(configSalida, estadoInicial.mesSalida, estadoInicial.plazoMeses)}
-        <p class="text-[9.5px] mt-1 text-[var(--text-subtle)] leading-tight">
-          Al salir: recibes el 100% y pagas el saldo deudor al banco.
+        <p class="text-[12px] font-medium mt-1 text-[var(--text-subtle)] leading-snug">
+          Al salir: recibes el <strong>100%</strong> y pagas el saldo deudor al banco.
         </p>
       </div>
     `;
@@ -129,27 +129,27 @@
 
       <aside
         id="panel-barra-lateral"
-        class="contenedor-barra-lateral fixed top-0 bottom-0 left-0 z-50 h-[100dvh] w-[88vw] max-w-[330px] sm:w-80 flex flex-col justify-between border-r shadow-2xl lg:shadow-none transition-transform duration-300 ease-out -translate-x-full lg:translate-x-0"
+        class="contenedor-barra-lateral fixed top-0 bottom-0 left-0 z-50 h-[100dvh] w-[90vw] max-w-[350px] sm:w-[340px] flex flex-col justify-between border-r shadow-2xl lg:shadow-none transition-transform duration-300 ease-out -translate-x-full lg:translate-x-0"
         style="background: var(--sidebar-bg); border-color: var(--border)"
       >
-        <div class="p-3.5 border-b flex items-center justify-between" style="border-color: var(--border)">
-          <div class="flex items-center gap-2">
+        <div class="p-3.5 border-b flex items-center justify-between gap-2" style="border-color: var(--border)">
+          <div class="flex items-center gap-2.5 min-w-0">
             <div
-              class="w-7 h-7 rounded-lg grid place-items-center text-[12px] font-bold shrink-0"
+              class="w-8 h-8 rounded-lg grid place-items-center text-[14px] font-bold shrink-0"
               style="background: var(--accent); color: var(--accent-contrast)"
             >
               <i class="fa-solid fa-calculator"></i>
             </div>
-            <div>
-              <h1 class="text-[13px] font-bold leading-tight">Supuestos del escenario</h1>
-              <p class="text-[10px]" style="color: var(--text-subtle)">Cambia datos; el resultado se actualiza</p>
+            <div class="min-w-0">
+              <h1 class="text-[16px] font-extrabold leading-tight truncate">Supuestos del escenario</h1>
+              <p class="text-[12px] font-medium truncate" style="color: var(--text-subtle)">Cambia datos; el resultado se actualiza</p>
             </div>
           </div>
 
           <button
             type="button"
             id="boton-cerrar-movil"
-            class="lg:hidden w-9 h-9 rounded-lg grid place-items-center border text-[13px] active:scale-95"
+            class="lg:hidden w-9 h-9 rounded-lg grid place-items-center border text-[14px] shrink-0 active:scale-95"
             style="border-color: var(--border); color: var(--text-muted)"
             aria-label="Cerrar"
           >
@@ -157,9 +157,9 @@
           </button>
         </div>
 
-        <div class="p-3.5 flex-1 min-h-0 overflow-y-auto barra-desplazamiento space-y-3.5">
+        <div class="p-3.5 flex-1 min-h-0 overflow-y-auto barra-desplazamiento space-y-4">
           <div>
-            <label class="text-[10px] font-bold uppercase tracking-wider block mb-1.5" style="color: var(--text-subtle)">
+            <label class="text-[12px] font-bold uppercase tracking-wider block mb-2" style="color: var(--text-subtle)">
               Permanencia estimada
             </label>
             <div class="grid grid-cols-2 gap-1.5">
@@ -172,10 +172,10 @@
           ${htmlDeslizadoresPrincipales}
           ${htmlDeslizadorSalida}
 
-          <div class="p-2.5 rounded-xl border" style="background: var(--info-bg); border-color: var(--info-border)">
-            <div class="flex items-center justify-between text-[11px] font-semibold mb-1" style="color: var(--info-text)">
+          <div class="p-3 rounded-xl border" style="background: var(--info-bg); border-color: var(--info-border)">
+            <div class="flex items-center justify-between gap-2 text-[13.5px] sm:text-[14px] font-bold mb-1.5" style="color: var(--info-text)">
               <span class="flex items-center gap-1.5 truncate">
-                <i class="fa-solid fa-building-user text-[10px]"></i>
+                <i class="fa-solid fa-building-user text-[12px]"></i>
                 <span class="truncate">Alquiler Referencia</span>
               </span>
               <div class="flex items-center gap-1 shrink-0">
@@ -187,21 +187,21 @@
                   min="0"
                   max="50000"
                   step="100"
-                  class="w-20 h-8 sm:h-7 px-1.5 rounded text-right text-[11.5px] font-bold tabular-nums outline-none border focus:ring-1"
+                  class="w-[88px] sm:w-24 h-8 px-2 rounded text-right text-[14px] font-bold tabular-nums outline-none border focus:ring-1"
                   style="background: var(--surface); border-color: var(--border); color: var(--text); --tw-ring-color: var(--accent)"
                 />
-                <span class="text-[9.5px]" style="color: var(--text-subtle)">Bs/m</span>
+                <span class="text-[12px] font-semibold" style="color: var(--text-subtle)">Bs/m</span>
               </div>
             </div>
-            <p class="text-[9.5px] text-[var(--text-subtle)] leading-tight">
+            <p class="text-[12px] font-medium text-[var(--text-subtle)] leading-snug">
               Cuánto costaría alquilar este inmueble (calcula tu ahorro neto real).
             </p>
           </div>
 
-          <div class="p-2.5 rounded-xl border" style="background: var(--surface-2); border-color: var(--border)">
-            <div class="flex items-center justify-between text-[11px] font-semibold mb-1" style="color: var(--text-muted)">
+          <div class="p-3 rounded-xl border" style="background: var(--surface-2); border-color: var(--border)">
+            <div class="flex items-center justify-between gap-2 text-[13.5px] sm:text-[14px] font-bold mb-1.5" style="color: var(--text-muted)">
               <span class="flex items-center gap-1.5 truncate">
-                <i class="fa-solid fa-receipt text-[10px]"></i>
+                <i class="fa-solid fa-receipt text-[12px]"></i>
                 <span class="truncate">Costos adicionales</span>
               </span>
               <div class="flex items-center gap-1 shrink-0">
@@ -213,14 +213,14 @@
                   min="0"
                   max="500000"
                   step="100"
-                  class="w-20 h-8 sm:h-7 px-1.5 rounded text-right text-[11.5px] font-bold tabular-nums outline-none border focus:ring-1"
+                  class="w-[88px] sm:w-24 h-8 px-2 rounded text-right text-[14px] font-bold tabular-nums outline-none border focus:ring-1"
                   style="background: var(--surface); border-color: var(--border); color: var(--text); --tw-ring-color: var(--accent)"
                 />
-                <span class="text-[9.5px]" style="color: var(--text-subtle)">Bs</span>
+                <span class="text-[12px] font-semibold" style="color: var(--text-subtle)">Bs</span>
               </div>
             </div>
-            <p class="text-[9.5px] text-[var(--text-subtle)] leading-tight">
-              Notaría, seguro, comisión o penalidad. Déjalo en 0 si no aplica.
+            <p class="text-[12px] font-medium text-[var(--text-subtle)] leading-snug">
+              Notaría, seguro, comisión o penalidad. Déjalo en <strong>0</strong> si no aplica.
             </p>
           </div>
         </div>
@@ -229,19 +229,19 @@
           <button
             type="button"
             id="boton-aplicar-movil"
-            class="lg:hidden w-full h-9 rounded-lg text-[11.5px] font-bold flex items-center justify-center gap-1.5 active:scale-95"
+            class="lg:hidden w-full h-10 rounded-lg text-[14px] font-bold flex items-center justify-center gap-1.5 active:scale-95"
             style="background: var(--accent); color: var(--accent-contrast)"
           >
-            <i class="fa-solid fa-check text-[11px]"></i>
+            <i class="fa-solid fa-check text-[13px]"></i>
             Ver resultado
           </button>
           <button
             type="button"
             id="boton-restablecer"
-            class="w-full h-9 sm:h-8 rounded-lg border text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-all hover:bg-[var(--surface-hover)] active:scale-95"
+            class="w-full h-9 rounded-lg border text-[13px] font-bold flex items-center justify-center gap-1.5 transition-all hover:bg-[var(--surface-hover)] active:scale-95"
             style="border-color: var(--border); color: var(--text-muted)"
           >
-            <i class="fa-solid fa-arrow-rotate-left text-[10px]"></i>
+            <i class="fa-solid fa-arrow-rotate-left text-[12px]"></i>
             Restablecer Valores Iniciales
           </button>
         </div>
@@ -372,7 +372,7 @@
 
     referencias.botonesAtajos.forEach((boton) => {
       const coincide = Number(estado.mesSalida) === Number(boton.dataset.atajoSalida);
-      boton.className = `h-9 sm:h-7 px-2.5 sm:px-2 rounded-lg text-[11px] sm:text-[10.5px] font-semibold border transition-all text-left truncate active:scale-95 ${
+      boton.className = `h-9 sm:h-8 px-2.5 rounded-lg text-[13px] sm:text-[13.5px] font-bold border transition-all text-left truncate active:scale-95 ${
         coincide
           ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]'
           : 'hover:bg-[var(--surface-hover)] text-[var(--text-muted)] border-[var(--border)]'

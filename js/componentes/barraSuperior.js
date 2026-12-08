@@ -16,24 +16,24 @@
           <button
             type="button"
             id="boton-abrir-menu-movil"
-            class="lg:hidden w-9 h-9 rounded-lg border grid place-items-center text-[13px] shrink-0 active:scale-95"
+            class="lg:hidden w-9 h-9 rounded-lg border grid place-items-center text-[14px] shrink-0 active:scale-95"
             style="border-color: var(--border); color: var(--text)"
             aria-label="Abrir parámetros"
             title="Abrir panel de parámetros"
           >
             <i class="fa-solid fa-sliders"></i>
           </button>
-          <span class="text-[12.5px] sm:text-[13.5px] font-bold tracking-tight truncate">
+          <span class="text-[15px] sm:text-[17px] font-extrabold tracking-tight truncate">
             <span class="hidden 2xs:inline sm:hidden">Simulador</span>
             <span class="hidden sm:inline">Simulador Anticrético</span>
           </span>
           <nav
-            class="flex items-center rounded-lg border p-0.5 text-[11px] sm:text-[10.5px] font-semibold shrink-0"
+            class="flex items-center rounded-lg border p-0.5 text-[13px] sm:text-[13.5px] font-bold shrink-0"
             style="border-color: var(--border); background: var(--surface-2)"
             aria-label="Vistas del simulador"
           >
-            <button type="button" data-vista="decision" class="px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-md">Decisión</button>
-            <button type="button" data-vista="analisis" class="px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-md">Análisis</button>
+            <button type="button" data-vista="decision" class="px-2.5 py-1.5 sm:py-1 rounded-md">Decisión</button>
+            <button type="button" data-vista="analisis" class="px-2.5 py-1.5 sm:py-1 rounded-md">Análisis</button>
           </nav>
         </div>
 
@@ -42,39 +42,39 @@
             type="button"
             id="boton-exportar-csv"
             title="Descargar tabla en CSV"
-            class="h-8 px-2.5 rounded-lg border text-[11px] font-bold flex items-center gap-1.5 transition-all hover:bg-[var(--surface-hover)] active:scale-95"
+            class="h-9 sm:h-8 px-2.5 sm:px-3 rounded-lg border text-[13px] sm:text-[13.5px] font-bold flex items-center gap-1.5 transition-all hover:bg-[var(--surface-hover)] active:scale-95"
             style="border-color: var(--border); color: var(--text-muted)"
           >
-            <i class="fa-solid fa-file-csv text-[12px]" style="color: var(--success-text)"></i>
+            <i class="fa-solid fa-file-csv text-[14px]" style="color: var(--success-text)"></i>
             <span class="hidden xs:inline">CSV</span>
           </button>
           <details id="menu-mas-acciones" class="relative">
             <summary
-              class="list-none cursor-pointer h-8 px-2.5 rounded-lg border text-[11px] font-bold flex items-center gap-1.5"
+              class="list-none cursor-pointer h-9 sm:h-8 px-2.5 sm:px-3 rounded-lg border text-[13px] sm:text-[13.5px] font-bold flex items-center gap-1.5"
               style="border-color: var(--border); color: var(--text-muted)"
               aria-label="Más opciones"
             >
               <i class="fa-solid fa-ellipsis"></i><span class="hidden xs:inline">Más</span>
             </summary>
             <div
-              class="absolute right-0 top-10 w-48 p-1.5 rounded-xl border shadow-lg z-50 space-y-0.5"
+              class="absolute right-0 top-10 w-52 p-1.5 rounded-xl border shadow-lg z-50 space-y-0.5"
               style="background: var(--surface); border-color: var(--border)"
             >
-              <button type="button" id="boton-exportar-yaml" class="w-full px-2.5 py-2 sm:py-1.5 rounded-lg text-left text-[11.5px] sm:text-[11px] hover:bg-[var(--surface-hover)]">
+              <button type="button" id="boton-exportar-yaml" class="w-full px-2.5 py-2 rounded-lg text-left text-[13.5px] font-semibold hover:bg-[var(--surface-hover)]">
                 <i class="fa-solid fa-file-arrow-down w-4"></i> Guardar YAML
               </button>
-              <button type="button" id="boton-importar-yaml" class="w-full px-2.5 py-2 sm:py-1.5 rounded-lg text-left text-[11.5px] sm:text-[11px] hover:bg-[var(--surface-hover)]">
+              <button type="button" id="boton-importar-yaml" class="w-full px-2.5 py-2 rounded-lg text-left text-[13.5px] font-semibold hover:bg-[var(--surface-hover)]">
                 <i class="fa-solid fa-file-arrow-up w-4"></i> Cargar YAML
               </button>
               <input type="file" id="entrada-archivo-yaml" accept=".yaml,.yml" class="hidden" />
               <hr class="my-1" style="border-color: var(--border)" />
-              <button type="button" id="boton-guia-calculo" class="w-full px-2.5 py-2 sm:py-1.5 rounded-lg text-left text-[11.5px] sm:text-[11px] hover:bg-[var(--surface-hover)]">
+              <button type="button" id="boton-guia-calculo" class="w-full px-2.5 py-2 rounded-lg text-left text-[13.5px] font-semibold hover:bg-[var(--surface-hover)]">
                 <i class="fa-regular fa-circle-question w-4"></i> Guía de cálculo
               </button>
-              <button type="button" id="boton-imprimir-pdf" class="w-full px-2.5 py-2 sm:py-1.5 rounded-lg text-left text-[11.5px] sm:text-[11px] hover:bg-[var(--surface-hover)]">
+              <button type="button" id="boton-imprimir-pdf" class="w-full px-2.5 py-2 rounded-lg text-left text-[13.5px] font-semibold hover:bg-[var(--surface-hover)]">
                 <i class="fa-solid fa-print w-4"></i> Imprimir / PDF
               </button>
-              <button type="button" id="boton-cambiar-tema" class="w-full px-2.5 py-2 sm:py-1.5 rounded-lg text-left text-[11.5px] sm:text-[11px] hover:bg-[var(--surface-hover)]">
+              <button type="button" id="boton-cambiar-tema" class="w-full px-2.5 py-2 rounded-lg text-left text-[13.5px] font-semibold hover:bg-[var(--surface-hover)]">
                 <i id="icono-tema" class="fa-solid fa-sun w-4"></i> Cambiar tema
               </button>
             </div>
