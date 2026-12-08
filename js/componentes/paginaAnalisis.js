@@ -2,6 +2,8 @@
   'use strict';
 
   const { formatearMoneda, escaparHtml } = espacio.motorFinanciero;
+  const { obtenerIconoSvg } = espacio.iconos;
+  const { atributoMontoRecortable } = espacio.gestorMontos;
 
   let contenedorAnalisis = null;
   let referencias = {};
@@ -69,15 +71,15 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
-            <div class="p-3.5 rounded-xl border" style="background: var(--surface-2); border-color: var(--border)">
+            <div class="p-3.5 rounded-xl border min-w-0" style="background: var(--surface-2); border-color: var(--border)">
               <p class="text-[13px] font-semibold" style="color: var(--text-subtle)">Cuota mensual requerida</p>
-              <p id="capacidad-cuota" class="mt-1 text-[23px] sm:text-[26px] font-extrabold tabular-nums"></p>
+              <p id="capacidad-cuota" class="mt-1 text-[23px] sm:text-[26px] font-extrabold tabular-nums whitespace-nowrap truncate"></p>
             </div>
-            <div class="p-3.5 rounded-xl border" style="background: var(--surface-2); border-color: var(--border)">
+            <div class="p-3.5 rounded-xl border min-w-0" style="background: var(--surface-2); border-color: var(--border)">
               <p class="text-[13px] font-semibold" style="color: var(--text-subtle)">Ingreso restante tras cuota</p>
-              <p id="capacidad-restante" class="mt-1 text-[23px] sm:text-[26px] font-extrabold tabular-nums"></p>
+              <p id="capacidad-restante" class="mt-1 text-[23px] sm:text-[26px] font-extrabold tabular-nums whitespace-nowrap truncate"></p>
             </div>
-            <div class="p-3.5 rounded-xl border" style="background: var(--surface-2); border-color: var(--border)">
+            <div class="p-3.5 rounded-xl border min-w-0" style="background: var(--surface-2); border-color: var(--border)">
               <p class="text-[13px] font-semibold" style="color: var(--text-subtle)">Estado</p>
               <p id="capacidad-estado" class="mt-1 text-[17px] sm:text-[18px] font-extrabold"></p>
             </div>
@@ -106,10 +108,10 @@
             <button
               type="button"
               id="boton-guardar-escenario"
-              class="w-full sm:w-auto h-9 px-3.5 rounded-lg text-[13.5px] font-bold disabled:opacity-40 active:scale-95 transition-transform"
+              class="w-full sm:w-auto h-9 px-3.5 rounded-lg text-[13.5px] font-bold inline-flex items-center justify-center gap-1.5 disabled:opacity-40 active:scale-95 transition-transform"
               style="background: var(--accent); color: var(--accent-contrast)"
             >
-              <i class="fa-solid fa-plus mr-1"></i> Guardar escenario actual
+              ${obtenerIconoSvg('agregar', 'w-4 h-4')} Guardar escenario actual
             </button>
           </div>
 
@@ -178,8 +180,13 @@
     const ingresoRestante = Math.max(0, ingresoMensual - cuotaMensual);
     const capacidad = obtenerEstadoCapacidad(proporcionCuota);
 
-    referencias.cuota.textContent = formatearMoneda(cuotaMensual);
-    referencias.restante.textContent = ingresoMensual > 0 ? formatearMoneda(ingresoRestante) : '—';
+    const textoCuota = formatearMoneda(cuotaMensual);
+    const textoRestante = ingresoMensual > 0 ? formatearMoneda(ingresoRestante) : '—';
+
+    referencias.cuota.textContent = textoCuota;
+    referencias.cuota.setAttribute('data-monto-completo', textoCuota);
+    referencias.restante.textContent = textoRestante;
+    referencias.restante.setAttribute('data-monto-completo', textoRestante);
     referencias.estado.textContent = capacidad.etiqueta;
     referencias.estado.style.color = capacidad.color;
     referencias.porcentaje.textContent = proporcionCuota === null ? '—' : `${proporcionCuota.toFixed(1)}%`;
@@ -236,11 +243,11 @@
               }
             </div>
             <div class="grid grid-cols-2 gap-2.5 text-[13.5px]">
-              <div><span class="block text-[12px] font-semibold" style="color: var(--text-subtle)">Monto / tasa</span><strong class="tabular-nums">${formatearMoneda(escenario.monto)} · ${escenario.tasaAnual}%</strong></div>
-              <div><span class="block text-[12px] font-semibold" style="color: var(--text-subtle)">Permanencia</span><strong>${escenario.mesSalida} meses</strong></div>
-              <div><span class="block text-[12px] font-semibold" style="color: var(--text-subtle)">Cuota</span><strong class="tabular-nums">${formatearMoneda(escenario.cuotaMensual)}</strong></div>
-              <div><span class="block text-[12px] font-semibold" style="color: var(--text-subtle)">Ahorro vs. alquiler</span><strong class="tabular-nums" style="color: ${ahorroPositivo ? 'var(--success-text)' : 'var(--warning-text)'}">${ahorroPositivo ? '+' : '−'}${formatearMoneda(Math.abs(escenario.ahorroTotal))}</strong></div>
-              <div class="col-span-2"><span class="block text-[12px] font-semibold" style="color: var(--text-subtle)">Efectivo al salir</span><strong class="tabular-nums">${formatearMoneda(escenario.recuperado)}</strong></div>
+              <div class="min-w-0"><span class="block text-[12px] font-semibold" style="color: var(--text-subtle)">Monto / tasa</span><strong ${atributoMontoRecortable(`${formatearMoneda(escenario.monto)} · ${escenario.tasaAnual}%`)} class="block tabular-nums whitespace-nowrap truncate">${formatearMoneda(escenario.monto)} · ${escenario.tasaAnual}%</strong></div>
+              <div class="min-w-0"><span class="block text-[12px] font-semibold" style="color: var(--text-subtle)">Permanencia</span><strong>${escenario.mesSalida} meses</strong></div>
+              <div class="min-w-0"><span class="block text-[12px] font-semibold" style="color: var(--text-subtle)">Cuota</span><strong ${atributoMontoRecortable(formatearMoneda(escenario.cuotaMensual))} class="block tabular-nums whitespace-nowrap truncate">${formatearMoneda(escenario.cuotaMensual)}</strong></div>
+              <div class="min-w-0"><span class="block text-[12px] font-semibold" style="color: var(--text-subtle)">Ahorro vs. alquiler</span><strong ${atributoMontoRecortable(`${ahorroPositivo ? '+' : '−'}${formatearMoneda(Math.abs(escenario.ahorroTotal))}`)} class="block tabular-nums whitespace-nowrap truncate" style="color: ${ahorroPositivo ? 'var(--success-text)' : 'var(--warning-text)'}">${ahorroPositivo ? '+' : '−'}${formatearMoneda(Math.abs(escenario.ahorroTotal))}</strong></div>
+              <div class="col-span-2 min-w-0"><span class="block text-[12px] font-semibold" style="color: var(--text-subtle)">Efectivo al salir</span><strong ${atributoMontoRecortable(formatearMoneda(escenario.recuperado))} class="block tabular-nums whitespace-nowrap truncate">${formatearMoneda(escenario.recuperado)}</strong></div>
             </div>
           </article>
         `;

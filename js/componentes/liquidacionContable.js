@@ -2,16 +2,23 @@
   'use strict';
 
   const { formatearMoneda } = espacio.motorFinanciero;
+  const { obtenerIconoSvg } = espacio.iconos;
+  const { atributoMontoRecortable } = espacio.gestorMontos;
 
   /**
    * Genera el HTML del desglose contable de cierre al mes de salida.
    */
   function renderizarLiquidacionContable(datosSalida, monto, mesSalida) {
+    const montoEntrada = formatearMoneda(monto);
+    const montoSalida = `− ${formatearMoneda(datosSalida.saldoPendiente)}`;
+    const montoCuotas = formatearMoneda(datosSalida.totalPagado);
+    const montoInteres = formatearMoneda(datosSalida.totalInteres);
+
     return `
       <section class="panel-tarjeta p-3.5 sm:p-4">
         <div class="flex flex-wrap items-center justify-between gap-1 mb-3 pb-2 border-b" style="border-color: var(--border)">
           <h2 class="text-[16px] sm:text-[17px] font-extrabold flex items-center gap-2">
-            <i class="fa-solid fa-receipt text-[14px]" style="color: var(--info-text)"></i>
+            ${obtenerIconoSvg('recibo', 'w-4 h-4', 'color: var(--info-text)')}
             Liquidación Contable de Cierre (Mes ${mesSalida})
           </h2>
           <span class="text-[12.5px] font-semibold" style="color: var(--text-subtle)">
@@ -21,49 +28,63 @@
 
         <div class="grid grid-cols-1 2xs:grid-cols-2 lg:grid-cols-4 gap-2.5 text-[14px]">
           <div class="p-3 rounded-xl border min-w-0" style="background: var(--surface-2); border-color: var(--border)">
-            <span class="text-[12px] font-bold block mb-1" style="color: var(--success-text)">
+            <span class="text-[12px] font-bold block mb-1 truncate" style="color: var(--success-text)">
               1. ENTRADA (DUEÑO)
             </span>
-            <p class="font-extrabold text-[17px] sm:text-[18px] tabular-nums break-words">
-              ${formatearMoneda(monto)}
+            <p
+              ${atributoMontoRecortable(montoEntrada)}
+              class="font-extrabold text-[16px] sm:text-[17px] tabular-nums whitespace-nowrap truncate"
+            >
+              ${montoEntrada}
             </p>
-            <p class="text-[12.5px] font-medium mt-0.5" style="color: var(--text-muted)">
+            <p class="text-[12.5px] font-medium mt-0.5 truncate" style="color: var(--text-muted)">
               Reintegro 100%
             </p>
           </div>
 
           <div class="p-3 rounded-xl border min-w-0" style="background: var(--danger-bg); border-color: var(--danger-border)">
-            <span class="text-[12px] font-bold block mb-1" style="color: var(--danger-text)">
+            <span class="text-[12px] font-bold block mb-1 truncate" style="color: var(--danger-text)">
               2. SALIDA (BANCO)
             </span>
-            <p class="font-extrabold text-[17px] sm:text-[18px] tabular-nums break-words" style="color: var(--danger-text)">
-              − ${formatearMoneda(datosSalida.saldoPendiente)}
+            <p
+              ${atributoMontoRecortable(montoSalida)}
+              class="font-extrabold text-[16px] sm:text-[17px] tabular-nums whitespace-nowrap truncate"
+              style="color: var(--danger-text)"
+            >
+              ${montoSalida}
             </p>
-            <p class="text-[12.5px] font-medium mt-0.5" style="color: var(--text-muted)">
+            <p class="text-[12.5px] font-medium mt-0.5 truncate" style="color: var(--text-muted)">
               Extingue crédito
             </p>
           </div>
 
           <div class="p-3 rounded-xl border min-w-0" style="background: var(--surface-2); border-color: var(--border)">
-            <span class="text-[12px] font-bold block mb-1" style="color: var(--info-text)">
+            <span class="text-[12px] font-bold block mb-1 truncate" style="color: var(--info-text)">
               3. CUOTAS ABONADAS
             </span>
-            <p class="font-extrabold text-[17px] sm:text-[18px] tabular-nums break-words">
-              ${formatearMoneda(datosSalida.totalPagado)}
+            <p
+              ${atributoMontoRecortable(montoCuotas)}
+              class="font-extrabold text-[16px] sm:text-[17px] tabular-nums whitespace-nowrap truncate"
+            >
+              ${montoCuotas}
             </p>
-            <p class="text-[12.5px] font-medium mt-0.5" style="color: var(--text-muted)">
+            <p class="text-[12.5px] font-medium mt-0.5 truncate" style="color: var(--text-muted)">
               <strong>${mesSalida}</strong> cuotas pagadas
             </p>
           </div>
 
           <div class="p-3 rounded-xl border min-w-0" style="background: var(--warning-bg); border-color: var(--warning-border)">
-            <span class="text-[12px] font-bold block mb-1" style="color: var(--warning-text)">
+            <span class="text-[12px] font-bold block mb-1 truncate" style="color: var(--warning-text)">
               4. INTERESES (COSTO)
             </span>
-            <p class="font-extrabold text-[17px] sm:text-[18px] tabular-nums break-words" style="color: var(--warning-text)">
-              ${formatearMoneda(datosSalida.totalInteres)}
+            <p
+              ${atributoMontoRecortable(montoInteres)}
+              class="font-extrabold text-[16px] sm:text-[17px] tabular-nums whitespace-nowrap truncate"
+              style="color: var(--warning-text)"
+            >
+              ${montoInteres}
             </p>
-            <p class="text-[12.5px] font-medium mt-0.5" style="color: var(--text-muted)">
+            <p class="text-[12.5px] font-medium mt-0.5 truncate" style="color: var(--text-muted)">
               Costo irrecuperable
             </p>
           </div>

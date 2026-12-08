@@ -1,6 +1,9 @@
 (function (espacio) {
   'use strict';
 
+  const { obtenerIconoSvg } = espacio.iconos;
+  const { atributoMontoRecortable } = espacio.gestorMontos;
+
   const ESTILOS_POR_TIPO = {
     predeterminado: { color: 'var(--text)', borde: 'var(--border)' },
     advertencia: { color: 'var(--warning-text)', borde: 'var(--warning-border)' },
@@ -15,12 +18,16 @@
     const estilo = ESTILOS_POR_TIPO[tipoColor] || ESTILOS_POR_TIPO.predeterminado;
 
     return `
-      <div class="panel-tarjeta p-3.5 sm:p-4 flex flex-col justify-between">
+      <div class="panel-tarjeta p-3.5 sm:p-4 flex flex-col justify-between min-w-0">
         <div class="flex items-center justify-between text-[13.5px] sm:text-[14px] font-bold" style="color: var(--text-muted)">
           <span class="truncate">${etiqueta}</span>
-          <i class="${icono} text-[14px] shrink-0 ml-1.5" style="color: ${estilo.color}"></i>
+          ${obtenerIconoSvg(icono, 'w-4 h-4 ml-1.5', `color: ${estilo.color}`)}
         </div>
-        <p class="text-[22px] sm:text-[26px] font-extrabold mt-1.5 tabular-nums leading-tight tracking-tight" style="color: ${estilo.color}">
+        <p
+          ${atributoMontoRecortable(valor)}
+          class="text-[22px] sm:text-[26px] font-extrabold mt-1.5 tabular-nums leading-tight tracking-tight whitespace-nowrap truncate"
+          style="color: ${estilo.color}"
+        >
           ${valor}
         </p>
         <p class="text-[12.5px] font-medium mt-1.5 leading-snug" style="color: var(--text-subtle)">
