@@ -2,6 +2,8 @@
   'use strict';
 
   const { formatearMonto } = espacio.motorFinanciero;
+  const { obtenerIconoSvg } = espacio.iconos;
+  const { atributoMontoRecortable } = espacio.gestorMontos;
 
   let contenedorTabla = null;
   let modoVista = 'anual';
@@ -38,13 +40,13 @@
   }
 
   function actualizarEstadoBotonSeguir() {
-    if (!referencias.botonSeguir || !referencias.iconoSeguir) return;
-    referencias.botonSeguir.className = `h-9 sm:h-8 px-3 rounded-lg text-[13px] font-bold border transition-all whitespace-nowrap active:scale-95 ${
+    if (!referencias.botonSeguir) return;
+    referencias.botonSeguir.className = `h-8 px-2 sm:px-2.5 rounded-lg text-[12.5px] sm:text-[13px] font-bold border transition-all whitespace-nowrap inline-flex items-center gap-1 shrink-0 active:scale-95 ${
       seguimientoAutomatico
         ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]'
         : 'hover:bg-[var(--surface-hover)] text-[var(--text-muted)] border-[var(--border)]'
     }`;
-    referencias.iconoSeguir.className = `fa-solid ${seguimientoAutomatico ? 'fa-crosshairs' : 'fa-circle'} text-[10px] mr-1`;
+    referencias.botonSeguir.innerHTML = `${obtenerIconoSvg('salida', 'w-3.5 h-3.5')}<span>Salida</span>`;
   }
 
   function esMesSalidaVisibleEnTabla() {
@@ -87,10 +89,10 @@
       modoVista === 'anual' ? 'Resumen condensado por año' : 'Detalle mensual (Sistema Francés)';
     referencias.encabezadoPeriodo.textContent = modoVista === 'anual' ? 'Año' : 'Mes';
 
-    referencias.botonMensual.className = `px-3 sm:px-2.5 py-1.5 sm:py-1 rounded-md transition-all active:scale-95 ${
+    referencias.botonMensual.className = `px-2.5 py-1 rounded-md transition-all whitespace-nowrap active:scale-95 ${
       modoVista === 'mensual' ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-bold' : 'text-[var(--text-muted)]'
     }`;
-    referencias.botonAnual.className = `px-3 sm:px-2.5 py-1.5 sm:py-1 rounded-md transition-all active:scale-95 ${
+    referencias.botonAnual.className = `px-2.5 py-1 rounded-md transition-all whitespace-nowrap active:scale-95 ${
       modoVista === 'anual' ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-bold' : 'text-[var(--text-muted)]'
     }`;
 
@@ -117,25 +119,25 @@
                     ? `<div class="flex flex-wrap items-center gap-1.5">
                         <span class="font-extrabold">Año ${fila.anio}</span>
                         <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] sm:text-[12px] font-extrabold bg-emerald-600 text-white">
-                          Salida m${ultimoMesSalida}
+                          Salida
                         </span>
                       </div>`
                     : `<span class="font-semibold">Año ${fila.anio}</span>`
                 }
               </td>
-              <td class="hidden sm:table-cell px-3 py-2.5 tabular-nums">${formatearMonto(fila.saldoInicial)}</td>
-              <td class="px-2 sm:px-3 py-2.5 tabular-nums font-bold">${formatearMonto(fila.totalCuotas)}</td>
-              <td class="sm:hidden px-2 py-2.5 tabular-nums leading-tight">
-                <div class="font-bold" style="color: var(--warning-text)">${formatearMonto(fila.totalInteres)}</div>
-                <div class="font-bold mt-0.5" style="color: var(--info-text)">${formatearMonto(fila.totalCapital)}</div>
+              <td class="hidden sm:table-cell px-3 py-2.5 tabular-nums whitespace-nowrap">${formatearMonto(fila.saldoInicial)}</td>
+              <td ${atributoMontoRecortable(formatearMonto(fila.totalCuotas))} class="px-2 sm:px-3 py-2.5 tabular-nums font-bold whitespace-nowrap">${formatearMonto(fila.totalCuotas)}</td>
+              <td class="sm:hidden px-2 py-2.5 tabular-nums leading-tight whitespace-nowrap">
+                <div ${atributoMontoRecortable(formatearMonto(fila.totalInteres))} class="font-bold" style="color: var(--warning-text)">${formatearMonto(fila.totalInteres)}</div>
+                <div ${atributoMontoRecortable(formatearMonto(fila.totalCapital))} class="font-bold mt-0.5" style="color: var(--info-text)">${formatearMonto(fila.totalCapital)}</div>
               </td>
-              <td class="hidden sm:table-cell px-3 py-2.5 tabular-nums font-semibold" style="color: var(--warning-text)">
+              <td class="hidden sm:table-cell px-3 py-2.5 tabular-nums font-semibold whitespace-nowrap" style="color: var(--warning-text)">
                 ${formatearMonto(fila.totalInteres)}
               </td>
-              <td class="hidden sm:table-cell px-3 py-2.5 tabular-nums font-semibold" style="color: var(--info-text)">
+              <td class="hidden sm:table-cell px-3 py-2.5 tabular-nums font-semibold whitespace-nowrap" style="color: var(--info-text)">
                 ${formatearMonto(fila.totalCapital)}
               </td>
-              <td class="px-2.5 sm:px-3 py-2.5 tabular-nums font-bold text-right sm:text-left">${formatearMonto(fila.saldoFinal)}</td>
+              <td ${atributoMontoRecortable(formatearMonto(fila.saldoFinal))} class="px-2.5 sm:px-3 py-2.5 tabular-nums font-bold whitespace-nowrap text-right sm:text-left">${formatearMonto(fila.saldoFinal)}</td>
             </tr>
           `;
         })
@@ -164,26 +166,26 @@
                     ? `<div class="flex flex-wrap items-center gap-1.5">
                         <span class="font-extrabold">Mes ${fila.mes}</span>
                         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] sm:text-[12px] font-extrabold bg-emerald-600 text-white">
-                          <i class="fa-solid fa-door-open text-[10px]"></i>
+                          ${obtenerIconoSvg('salida', 'w-3 h-3')}
                           Salida
                         </span>
                       </div>`
                     : `<span class="font-semibold">Mes ${fila.mes}</span>`
                 }
               </td>
-              <td class="hidden sm:table-cell px-3 py-2 tabular-nums">${formatearMonto(fila.saldoInicial)}</td>
-              <td class="px-2 sm:px-3 py-2 tabular-nums font-semibold">${formatearMonto(fila.cuota)}</td>
-              <td class="sm:hidden px-2 py-2 tabular-nums leading-tight">
-                <div class="font-bold" style="color: var(--warning-text)">${formatearMonto(fila.interes)}</div>
-                <div class="font-bold mt-0.5" style="color: var(--info-text)">${formatearMonto(fila.capitalAmortizado)}</div>
+              <td class="hidden sm:table-cell px-3 py-2 tabular-nums whitespace-nowrap">${formatearMonto(fila.saldoInicial)}</td>
+              <td ${atributoMontoRecortable(formatearMonto(fila.cuota))} class="px-2 sm:px-3 py-2 tabular-nums font-semibold whitespace-nowrap">${formatearMonto(fila.cuota)}</td>
+              <td class="sm:hidden px-2 py-2 tabular-nums leading-tight whitespace-nowrap">
+                <div ${atributoMontoRecortable(formatearMonto(fila.interes))} class="font-bold" style="color: var(--warning-text)">${formatearMonto(fila.interes)}</div>
+                <div ${atributoMontoRecortable(formatearMonto(fila.capitalAmortizado))} class="font-bold mt-0.5" style="color: var(--info-text)">${formatearMonto(fila.capitalAmortizado)}</div>
               </td>
-              <td class="hidden sm:table-cell px-3 py-2 tabular-nums font-semibold" style="color: var(--warning-text)">
+              <td class="hidden sm:table-cell px-3 py-2 tabular-nums font-semibold whitespace-nowrap" style="color: var(--warning-text)">
                 ${formatearMonto(fila.interes)}
               </td>
-              <td class="hidden sm:table-cell px-3 py-2 tabular-nums font-semibold" style="color: var(--info-text)">
+              <td class="hidden sm:table-cell px-3 py-2 tabular-nums font-semibold whitespace-nowrap" style="color: var(--info-text)">
                 ${formatearMonto(fila.capitalAmortizado)}
               </td>
-              <td class="px-2.5 sm:px-3 py-2 tabular-nums font-bold text-right sm:text-left">${formatearMonto(fila.saldoFinal)}</td>
+              <td ${atributoMontoRecortable(formatearMonto(fila.saldoFinal))} class="px-2.5 sm:px-3 py-2 tabular-nums font-bold whitespace-nowrap text-right sm:text-left">${formatearMonto(fila.saldoFinal)}</td>
             </tr>
           `;
         })
@@ -200,40 +202,33 @@
     contenedorTabla = contenedor;
     contenedor.innerHTML = `
       <section class="panel-tarjeta overflow-hidden">
-        <div class="p-3 sm:p-3.5 border-b flex flex-col md:flex-row md:items-center md:justify-between gap-2.5" style="border-color: var(--border)">
-          <div class="flex items-center justify-between gap-2 min-w-0">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-7 h-7 rounded-lg grid place-items-center text-[12px] shrink-0" style="background: var(--accent-soft); color: var(--accent)">
-                <i class="fa-solid fa-table-list"></i>
-              </span>
-              <div class="min-w-0">
-                <h3 class="text-[16px] sm:text-[17px] font-extrabold leading-tight truncate">Cronograma de Pagos</h3>
-                <p id="subtitulo-tabla" class="text-[12.5px] font-medium truncate" style="color: var(--text-subtle)">
-                  Resumen condensado por año
-                </p>
-              </div>
+        <div class="p-3 sm:p-3.5 border-b flex flex-wrap items-center justify-between gap-2.5" style="border-color: var(--border)">
+          <div class="flex items-center gap-2 min-w-0">
+            ${obtenerIconoSvg('tabla', 'w-5 h-5', 'color: var(--accent)')}
+            <div class="min-w-0">
+              <h3 class="text-[16px] sm:text-[17px] font-extrabold leading-tight truncate">Cronograma de Pagos</h3>
+              <p id="subtitulo-tabla" class="text-[12.5px] font-medium truncate" style="color: var(--text-subtle)">
+                Resumen condensado por año
+              </p>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between md:justify-end gap-2">
-            <div id="controles-vista-mensual" class="hidden items-center gap-1.5 flex-1 md:flex-initial">
+          <div class="flex items-center flex-nowrap gap-1.5 sm:gap-2 ml-auto shrink-0 max-w-full overflow-x-auto barra-desplazamiento">
+            <div id="controles-vista-mensual" class="hidden items-center flex-nowrap gap-1.5 shrink-0">
               <input
                 type="number"
                 inputmode="numeric"
                 id="busqueda-mes-tabla"
                 placeholder="Mes..."
                 value=""
-                class="w-20 h-9 sm:h-8 px-2.5 rounded-lg text-[13.5px] font-semibold outline-none border focus:ring-1"
+                class="w-16 sm:w-20 h-8 px-2 rounded-lg text-[13px] sm:text-[13.5px] font-semibold outline-none border focus:ring-1 shrink-0"
                 style="background: var(--surface-2); border-color: var(--border); color: var(--text); --tw-ring-color: var(--accent)"
               />
 
-              <button type="button" id="boton-seguir-salida">
-                <i id="icono-seguir-salida" class="fa-solid fa-crosshairs text-[10px] mr-1"></i>
-                Seguir salida
-              </button>
+              <button type="button" id="boton-seguir-salida" title="Ir al mes de salida"></button>
             </div>
 
-            <div class="flex items-center rounded-lg border p-0.5 text-[13px] font-bold shrink-0 ml-auto md:ml-0" style="background: var(--surface-2); border-color: var(--border)">
+            <div class="flex items-center flex-nowrap rounded-lg border p-0.5 text-[12.5px] sm:text-[13px] font-bold shrink-0" style="background: var(--surface-2); border-color: var(--border)">
               <button type="button" id="boton-vista-mensual">Mensual</button>
               <button type="button" id="boton-vista-anual">Anual</button>
             </div>
@@ -253,8 +248,11 @@
                   <span class="sm:hidden">Cuota</span>
                   <span class="hidden sm:inline">Cuota Pagada</span>
                 </th>
-                <th class="sm:hidden px-2 py-2.5">
-                  <span style="color: var(--warning-text)">Interés</span> / <span style="color: var(--info-text)">Capital</span>
+                <th class="sm:hidden px-2 py-2">
+                  <div class="leading-tight">
+                    <div style="color: var(--warning-text)">Interés</div>
+                    <div style="color: var(--info-text)">Capital</div>
+                  </div>
                 </th>
                 <th class="hidden sm:table-cell px-3 py-2.5">Interés (Costo)</th>
                 <th class="hidden sm:table-cell px-3 py-2.5">Capital Amortizado</th>
@@ -278,7 +276,6 @@
       controlesMensuales: contenedor.querySelector('#controles-vista-mensual'),
       entradaBusqueda: contenedor.querySelector('#busqueda-mes-tabla'),
       botonSeguir: contenedor.querySelector('#boton-seguir-salida'),
-      iconoSeguir: contenedor.querySelector('#icono-seguir-salida'),
       cajaTabla: contenedor.querySelector('#caja-desplazamiento-tabla'),
       cuerpoTabla: contenedor.querySelector('#cuerpo-tabla-amortizacion'),
     };
