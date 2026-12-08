@@ -4,6 +4,7 @@
   "private": true,
   "description": "Calculadora financiera de decisión para anticrético con crédito bancario en HTML, CSS y JS modular",
   "scripts": {
+    "dev": "node herramientas/servidorDesarrollo.js",
     "compilar-css": "tailwindcss -i ./css/entrada.css -o ./css/estilos.css --minify",
     "observar-css": "tailwindcss -i ./css/entrada.css -o ./css/estilos.css --watch"
   },
