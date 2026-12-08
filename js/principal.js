@@ -2,6 +2,7 @@
   'use strict';
 
   const { VALORES_INICIALES, calcularSimulacion, exportarCSV, formatearMoneda } = espacio.motorFinanciero;
+  const { inicializarTooltipMontos } = espacio.gestorMontos;
   const {
     guardarConfiguracionLocal,
     cargarConfiguracionLocal,
@@ -100,21 +101,21 @@
 
       referenciasDom.filaIndicadores.innerHTML = [
         renderizarTarjetaIndicador({
-          icono: 'fa-solid fa-house-user',
+          icono: 'casa',
           etiqueta: 'Ahorro / sobrecosto mensual',
           valor: `${datosSalida.ahorroMensual >= 0 ? '+' : '−'}${formatearMoneda(Math.abs(datosSalida.ahorroMensual))}/mes`,
           pista: 'Comparado con el alquiler de referencia',
           tipoColor: datosSalida.ahorroMensual >= 0 ? 'informativo' : 'advertencia',
         }),
         renderizarTarjetaIndicador({
-          icono: 'fa-solid fa-credit-card',
+          icono: 'tarjeta',
           etiqueta: 'Cuota Mensual Banco',
           valor: formatearMoneda(cuotaMensual),
           pista: `Pago obligatorio durante ${estado.mesSalida} meses`,
           tipoColor: 'predeterminado',
         }),
         renderizarTarjetaIndicador({
-          icono: 'fa-solid fa-fire',
+          icono: 'costo',
           etiqueta: 'Costo total anticrético',
           valor: formatearMoneda(datosSalida.costoTotalAnticretico),
           pista: 'Intereses más costos adicionales; no recuperable',
@@ -274,6 +275,7 @@
     });
 
     inicializarModalGuia(referenciasDom.contenedorModalGuia);
+    inicializarTooltipMontos();
 
     actualizarAplicacion();
 

@@ -1,6 +1,7 @@
 (function (espacio) {
   'use strict';
 
+  const { obtenerIconoSvg } = espacio.iconos;
   let elementos = {};
 
   /**
@@ -16,12 +17,12 @@
           <button
             type="button"
             id="boton-abrir-menu-movil"
-            class="lg:hidden w-9 h-9 rounded-lg border grid place-items-center text-[14px] shrink-0 active:scale-95"
+            class="lg:hidden w-9 h-9 rounded-lg border grid place-items-center shrink-0 active:scale-95"
             style="border-color: var(--border); color: var(--text)"
             aria-label="Abrir parámetros"
             title="Abrir panel de parámetros"
           >
-            <i class="fa-solid fa-sliders"></i>
+            ${obtenerIconoSvg('ajustes', 'w-4 h-4')}
           </button>
           <span class="text-[15px] sm:text-[17px] font-extrabold tracking-tight truncate">
             <span class="hidden 2xs:inline sm:hidden">Simulador</span>
@@ -45,7 +46,7 @@
             class="h-9 sm:h-8 px-2.5 sm:px-3 rounded-lg border text-[13px] sm:text-[13.5px] font-bold flex items-center gap-1.5 transition-all hover:bg-[var(--surface-hover)] active:scale-95"
             style="border-color: var(--border); color: var(--text-muted)"
           >
-            <i class="fa-solid fa-file-csv text-[14px]" style="color: var(--success-text)"></i>
+            ${obtenerIconoSvg('csv', 'w-4 h-4', 'color: var(--success-text)')}
             <span class="hidden xs:inline">CSV</span>
           </button>
           <details id="menu-mas-acciones" class="relative">
@@ -54,28 +55,28 @@
               style="border-color: var(--border); color: var(--text-muted)"
               aria-label="Más opciones"
             >
-              <i class="fa-solid fa-ellipsis"></i><span class="hidden xs:inline">Más</span>
+              ${obtenerIconoSvg('mas', 'w-4 h-4')}<span class="hidden xs:inline">Más</span>
             </summary>
             <div
               class="absolute right-0 top-10 w-52 p-1.5 rounded-xl border shadow-lg z-50 space-y-0.5"
               style="background: var(--surface); border-color: var(--border)"
             >
-              <button type="button" id="boton-exportar-yaml" class="w-full px-2.5 py-2 rounded-lg text-left text-[13.5px] font-semibold hover:bg-[var(--surface-hover)]">
-                <i class="fa-solid fa-file-arrow-down w-4"></i> Guardar YAML
+              <button type="button" id="boton-exportar-yaml" class="w-full px-2.5 py-2 rounded-lg text-left text-[13.5px] font-semibold hover:bg-[var(--surface-hover)] flex items-center gap-2">
+                ${obtenerIconoSvg('descargar', 'w-4 h-4')} <span>Guardar YAML</span>
               </button>
-              <button type="button" id="boton-importar-yaml" class="w-full px-2.5 py-2 rounded-lg text-left text-[13.5px] font-semibold hover:bg-[var(--surface-hover)]">
-                <i class="fa-solid fa-file-arrow-up w-4"></i> Cargar YAML
+              <button type="button" id="boton-importar-yaml" class="w-full px-2.5 py-2 rounded-lg text-left text-[13.5px] font-semibold hover:bg-[var(--surface-hover)] flex items-center gap-2">
+                ${obtenerIconoSvg('subir', 'w-4 h-4')} <span>Cargar YAML</span>
               </button>
               <input type="file" id="entrada-archivo-yaml" accept=".yaml,.yml" class="hidden" />
               <hr class="my-1" style="border-color: var(--border)" />
-              <button type="button" id="boton-guia-calculo" class="w-full px-2.5 py-2 rounded-lg text-left text-[13.5px] font-semibold hover:bg-[var(--surface-hover)]">
-                <i class="fa-regular fa-circle-question w-4"></i> Guía de cálculo
+              <button type="button" id="boton-guia-calculo" class="w-full px-2.5 py-2 rounded-lg text-left text-[13.5px] font-semibold hover:bg-[var(--surface-hover)] flex items-center gap-2">
+                ${obtenerIconoSvg('ayuda', 'w-4 h-4')} <span>Guía de cálculo</span>
               </button>
-              <button type="button" id="boton-imprimir-pdf" class="w-full px-2.5 py-2 rounded-lg text-left text-[13.5px] font-semibold hover:bg-[var(--surface-hover)]">
-                <i class="fa-solid fa-print w-4"></i> Imprimir / PDF
+              <button type="button" id="boton-imprimir-pdf" class="w-full px-2.5 py-2 rounded-lg text-left text-[13.5px] font-semibold hover:bg-[var(--surface-hover)] flex items-center gap-2">
+                ${obtenerIconoSvg('imprimir', 'w-4 h-4')} <span>Imprimir / PDF</span>
               </button>
-              <button type="button" id="boton-cambiar-tema" class="w-full px-2.5 py-2 rounded-lg text-left text-[13.5px] font-semibold hover:bg-[var(--surface-hover)]">
-                <i id="icono-tema" class="fa-solid fa-sun w-4"></i> Cambiar tema
+              <button type="button" id="boton-cambiar-tema" class="w-full px-2.5 py-2 rounded-lg text-left text-[13.5px] font-semibold hover:bg-[var(--surface-hover)] flex items-center gap-2">
+                <span id="contenedor-icono-tema" class="inline-flex items-center"></span> <span>Cambiar tema</span>
               </button>
             </div>
           </details>
@@ -86,7 +87,7 @@
     elementos = {
       menuDesplegable: contenedor.querySelector('#menu-mas-acciones'),
       botonesVista: Array.from(contenedor.querySelectorAll('[data-vista]')),
-      iconoTema: contenedor.querySelector('#icono-tema'),
+      contenedorIconoTema: contenedor.querySelector('#contenedor-icono-tema'),
       entradaArchivoYaml: contenedor.querySelector('#entrada-archivo-yaml'),
     };
 
@@ -156,8 +157,8 @@
       }`;
     });
 
-    if (elementos.iconoTema) {
-      elementos.iconoTema.className = `fa-solid ${temaActual === 'dark' ? 'fa-sun' : 'fa-moon'} w-4`;
+    if (elementos.contenedorIconoTema) {
+      elementos.contenedorIconoTema.innerHTML = obtenerIconoSvg(temaActual === 'dark' ? 'sol' : 'luna', 'w-4 h-4');
     }
   }
 

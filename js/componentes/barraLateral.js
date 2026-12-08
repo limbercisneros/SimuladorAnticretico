@@ -2,11 +2,12 @@
   'use strict';
 
   const { ATAJOS_PERMANENCIA, limitarRango } = espacio.motorFinanciero;
+  const { obtenerIconoSvg } = espacio.iconos;
 
   const PARAMETROS_DESLIZANTES = [
     {
       clave: 'monto',
-      icono: 'fa-solid fa-money-bill-wave',
+      icono: 'dinero',
       etiqueta: 'Monto Anticrético',
       sufijo: 'Bs',
       minimo: 10000,
@@ -15,7 +16,7 @@
     },
     {
       clave: 'tasaAnual',
-      icono: 'fa-solid fa-percent',
+      icono: 'porcentaje',
       etiqueta: 'Tasa Anual del Banco',
       sufijo: '%',
       minimo: 0,
@@ -24,7 +25,7 @@
     },
     {
       clave: 'plazoMeses',
-      icono: 'fa-regular fa-calendar-days',
+      icono: 'calendario',
       etiqueta: 'Plazo Crédito Total',
       sufijo: 'meses',
       minimo: 6,
@@ -33,7 +34,7 @@
     },
     {
       clave: 'mesSalida',
-      icono: 'fa-solid fa-door-open',
+      icono: 'salida',
       etiqueta: 'Mes de Salida (Desocupar)',
       sufijo: 'mes',
       minimo: 1,
@@ -56,7 +57,7 @@
       <div class="space-y-1">
         <div class="flex items-center justify-between gap-2 text-[13.5px] sm:text-[14px] font-bold" style="color: var(--text-muted)">
           <span class="flex items-center gap-1.5 min-w-0">
-            <i class="${config.icono} text-[12px] shrink-0" style="color: var(--accent)"></i>
+            ${obtenerIconoSvg(config.icono, 'w-4 h-4', 'color: var(--accent)')}
             <span class="truncate">${config.etiqueta}</span>
           </span>
           <div class="flex items-center gap-1 shrink-0">
@@ -134,11 +135,8 @@
       >
         <div class="p-3.5 border-b flex items-center justify-between gap-2" style="border-color: var(--border)">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div
-              class="w-8 h-8 rounded-lg grid place-items-center text-[14px] font-bold shrink-0"
-              style="background: var(--accent); color: var(--accent-contrast)"
-            >
-              <i class="fa-solid fa-calculator"></i>
+            <div class="grid place-items-center shrink-0" style="color: var(--accent)">
+              ${obtenerIconoSvg('calculadora', 'w-6 h-6')}
             </div>
             <div class="min-w-0">
               <h1 class="text-[16px] font-extrabold leading-tight truncate">Supuestos del escenario</h1>
@@ -149,11 +147,11 @@
           <button
             type="button"
             id="boton-cerrar-movil"
-            class="lg:hidden w-9 h-9 rounded-lg grid place-items-center border text-[14px] shrink-0 active:scale-95"
+            class="lg:hidden w-9 h-9 rounded-lg grid place-items-center border shrink-0 active:scale-95"
             style="border-color: var(--border); color: var(--text-muted)"
             aria-label="Cerrar"
           >
-            <i class="fa-solid fa-xmark"></i>
+            ${obtenerIconoSvg('cerrar', 'w-4 h-4')}
           </button>
         </div>
 
@@ -175,7 +173,7 @@
           <div class="p-3 rounded-xl border" style="background: var(--info-bg); border-color: var(--info-border)">
             <div class="flex items-center justify-between gap-2 text-[13.5px] sm:text-[14px] font-bold mb-1.5" style="color: var(--info-text)">
               <span class="flex items-center gap-1.5 truncate">
-                <i class="fa-solid fa-building-user text-[12px]"></i>
+                ${obtenerIconoSvg('alquiler', 'w-4 h-4')}
                 <span class="truncate">Alquiler Referencia</span>
               </span>
               <div class="flex items-center gap-1 shrink-0">
@@ -201,7 +199,7 @@
           <div class="p-3 rounded-xl border" style="background: var(--surface-2); border-color: var(--border)">
             <div class="flex items-center justify-between gap-2 text-[13.5px] sm:text-[14px] font-bold mb-1.5" style="color: var(--text-muted)">
               <span class="flex items-center gap-1.5 truncate">
-                <i class="fa-solid fa-receipt text-[12px]"></i>
+                ${obtenerIconoSvg('recibo', 'w-4 h-4')}
                 <span class="truncate">Costos adicionales</span>
               </span>
               <div class="flex items-center gap-1 shrink-0">
@@ -232,7 +230,7 @@
             class="lg:hidden w-full h-10 rounded-lg text-[14px] font-bold flex items-center justify-center gap-1.5 active:scale-95"
             style="background: var(--accent); color: var(--accent-contrast)"
           >
-            <i class="fa-solid fa-check text-[13px]"></i>
+            ${obtenerIconoSvg('confirmar', 'w-4 h-4')}
             Ver resultado
           </button>
           <button
@@ -241,7 +239,7 @@
             class="w-full h-9 rounded-lg border text-[13px] font-bold flex items-center justify-center gap-1.5 transition-all hover:bg-[var(--surface-hover)] active:scale-95"
             style="border-color: var(--border); color: var(--text-muted)"
           >
-            <i class="fa-solid fa-arrow-rotate-left text-[12px]"></i>
+            ${obtenerIconoSvg('reiniciar', 'w-3.5 h-3.5')}
             Restablecer Valores Iniciales
           </button>
         </div>

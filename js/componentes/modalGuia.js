@@ -1,6 +1,7 @@
 (function (espacio) {
   'use strict';
 
+  const { obtenerIconoSvg } = espacio.iconos;
   let raizModal = null;
 
   /**
@@ -12,18 +13,18 @@
         <div class="panel-tarjeta max-w-[540px] w-full p-4 sm:p-5 max-h-[90dvh] overflow-y-auto barra-desplazamiento shadow-2xl">
           <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--border)">
             <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg grid place-items-center text-[13px]" style="background: var(--info-bg); color: var(--info-text)">
-                <i class="fa-solid fa-circle-question"></i>
+              <span class="w-7 h-7 rounded-lg grid place-items-center" style="background: var(--info-bg); color: var(--info-text)">
+                ${obtenerIconoSvg('ayuda', 'w-4 h-4')}
               </span>
               <h3 class="text-[16px] sm:text-[17px] font-extrabold">Lógica Financiera del Anticrético</h3>
             </div>
             <button
               type="button"
               id="boton-cerrar-guia-x"
-              class="w-8 h-8 rounded-full grid place-items-center text-[14px] hover:bg-[var(--surface-hover)] active:scale-95"
+              class="w-8 h-8 rounded-full grid place-items-center hover:bg-[var(--surface-hover)] active:scale-95"
               aria-label="Cerrar"
             >
-              <i class="fa-solid fa-xmark"></i>
+              ${obtenerIconoSvg('cerrar', 'w-4 h-4')}
             </button>
           </div>
 

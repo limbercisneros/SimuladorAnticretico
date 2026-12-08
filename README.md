@@ -18,7 +18,10 @@ Calculadora financiera en HTML, CSS y JavaScript modular para evaluar si convien
 - `css/entrada.css`: estilos base y directivas de Tailwind.
 - `css/estilos.css`: hoja de estilos compilada.
 - `herramientas/servidorDesarrollo.js`: servidor HTTP local y observador de Tailwind para `npm run dev`.
+- `iconos/`: iconos SVG vectoriales del proyecto.
 - `js/motorFinanciero.js`: fórmulas financieras, formateo y exportación CSV.
+- `js/iconos.js`: registro y renderizado de los iconos SVG.
+- `js/gestorMontos.js`: tooltip flotante para montos recortados en hover o toque móvil.
 - `js/gestorYaml.js`: lectura, escritura, exportación e importación de configuración en YAML.
 - `js/gestorTema.js`: persistencia y cambio de tema.
 - `js/principal.js`: estado general y coordinación de vistas.
