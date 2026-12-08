@@ -17,11 +17,11 @@
       .map(
         (fila) => `
         <div>
-          <div class="flex items-center justify-between mb-1 text-[10.5px] sm:text-[11px]">
+          <div class="flex items-center justify-between mb-1.5 text-[14px] font-semibold">
             <span style="color: var(--text-muted)">${fila.etiqueta}</span>
-            <strong class="tabular-nums">${formatearMoneda(fila.valor)}</strong>
+            <strong class="tabular-nums font-bold">${formatearMoneda(fila.valor)}</strong>
           </div>
-          <div class="h-2 rounded-full bg-[var(--surface-3)] overflow-hidden">
+          <div class="h-2.5 rounded-full bg-[var(--surface-3)] overflow-hidden">
             <div class="${fila.color} h-full rounded-full transition-all duration-300" style="width: ${(fila.valor / maximo) * 100}%"></div>
           </div>
         </div>
@@ -30,21 +30,23 @@
       .join('');
 
     return `
-      <section class="panel-tarjeta p-3.5 sm:p-4 h-full">
-        <div class="flex items-center justify-between mb-3">
-          <div>
-            <h2 class="text-[11.5px] sm:text-[12px] font-bold flex items-center gap-1.5">
-              <i class="fa-solid fa-scale-balanced text-[11px]" style="color: var(--info-text)"></i>
-              Costo acumulado hasta la salida
-            </h2>
-            <p class="text-[9.5px] mt-0.5" style="color: var(--text-subtle)">Misma permanencia: ${mesSalida} meses</p>
+      <section class="panel-tarjeta p-4 sm:p-5 h-full flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-[15.5px] sm:text-[16px] font-extrabold flex items-center gap-2 leading-snug">
+                <i class="fa-solid fa-scale-balanced text-[14px] shrink-0" style="color: var(--info-text)"></i>
+                <span>Costo acumulado hasta la salida</span>
+              </h2>
+              <p class="text-[12.5px] font-medium mt-0.5" style="color: var(--text-subtle)">Misma permanencia: <strong>${mesSalida} meses</strong></p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            ${htmlFilas}
           </div>
         </div>
-        <div class="space-y-3">
-          ${htmlFilas}
-        </div>
-        <p class="mt-3 pt-2 border-t text-[10px] leading-snug" style="border-color: var(--border); color: var(--text-subtle)">
-          Anticrético = intereses del crédito + costos adicionales. El capital amortizado no se contabiliza como costo.
+        <p class="mt-3 pt-3 border-t text-[12.5px] font-medium leading-snug" style="border-color: var(--border); color: var(--text-subtle)">
+          Anticrético = <strong>intereses del crédito + costos adicionales</strong>. El capital amortizado no se contabiliza como costo.
         </p>
       </section>
     `;

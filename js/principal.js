@@ -84,7 +84,7 @@
       `;
 
       referenciasDom.filaDecision.innerHTML = `
-        <div class="lg:col-span-8">
+        <div class="lg:col-span-7 h-full">
           ${renderizarTarjetaDecision(
             datosSalida,
             estado.mesSalida,
@@ -93,7 +93,7 @@
             cuotaMensual
           )}
         </div>
-        <div class="lg:col-span-4">
+        <div class="lg:col-span-5 h-full">
           ${renderizarComparativaCostos(datosSalida, estado.mesSalida)}
         </div>
       `;
@@ -205,14 +205,14 @@
       <div class="min-h-screen flex flex-col lg:flex-row relative">
         <div id="contenedor-barra-lateral"></div>
 
-        <div class="contenedor-principal flex-1 min-w-0 transition-all duration-200 lg:ml-80 flex flex-col pb-8 sm:pb-6">
+        <div class="contenedor-principal flex-1 min-w-0 transition-all duration-200 lg:ml-[340px] flex flex-col pb-8 sm:pb-6">
           <div id="contenedor-barra-superior"></div>
 
           <div id="vista-decision">
-            <main class="p-3 sm:p-4 lg:p-5 max-w-[1140px] w-full mx-auto space-y-3">
+            <main class="p-3 sm:p-4 lg:p-5 max-w-[1160px] w-full mx-auto space-y-3.5">
               <section id="resumen-impresion" class="hidden print:block border-b pb-3 text-sm" style="border-color: #ddd"></section>
-              <div id="fila-decision" class="grid grid-cols-1 lg:grid-cols-12 gap-3"></div>
-              <div id="fila-indicadores" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3"></div>
+              <div id="fila-decision" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5"></div>
+              <div id="fila-indicadores" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
               <div id="contenedor-liquidacion"></div>
               <div id="contenedor-tabla-amortizacion"></div>
             </main>
