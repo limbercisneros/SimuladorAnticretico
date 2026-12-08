@@ -9,6 +9,7 @@
   let consultaBusqueda = '';
   let ultimoCronograma = [];
   let ultimoMesSalida = 24;
+  let ignorarScrollHasta = 0;
   let referencias = {};
 
   function calcularResumenAnual(cronograma) {
@@ -36,50 +37,67 @@
     return Object.values(gruposPorAnio);
   }
 
+  function actualizarEstadoBotonSeguir() {
+    if (!referencias.botonSeguir || !referencias.iconoSeguir) return;
+    referencias.botonSeguir.className = `h-9 sm:h-8 px-3 rounded-lg text-[13px] font-bold border transition-all whitespace-nowrap active:scale-95 ${
+      seguimientoAutomatico
+        ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]'
+        : 'hover:bg-[var(--surface-hover)] text-[var(--text-muted)] border-[var(--border)]'
+    }`;
+    referencias.iconoSeguir.className = `fa-solid ${seguimientoAutomatico ? 'fa-crosshairs' : 'fa-circle'} text-[10px] mr-1`;
+  }
+
+  function esMesSalidaVisibleEnTabla() {
+    const cajaDesplazamiento = referencias.cajaTabla;
+    if (!cajaDesplazamiento) return false;
+    const elementoObjetivo = cajaDesplazamiento.querySelector(`[data-fila-mes="${parseInt(ultimoMesSalida, 10)}"]`);
+    if (!elementoObjetivo) return false;
+
+    const encabezado = cajaDesplazamiento.querySelector('thead');
+    const altoEncabezado = encabezado ? encabezado.getBoundingClientRect().height : 0;
+    const rectCaja = cajaDesplazamiento.getBoundingClientRect();
+    const rectElemento = elementoObjetivo.getBoundingClientRect();
+
+    return rectElemento.bottom > rectCaja.top + altoEncabezado + 4 && rectElemento.top < rectCaja.bottom - 4;
+  }
+
   function desplazarAlMesSalida() {
     if (!seguimientoAutomatico || modoVista !== 'mensual') return;
-    const cajaActiva =
-      referencias.cajaTabla && referencias.cajaTabla.offsetParent !== null
-        ? referencias.cajaTabla
-        : referencias.listaTarjetas;
-    if (!cajaActiva || cajaActiva.offsetParent === null) return;
+    const cajaDesplazamiento = referencias.cajaTabla;
+    if (!cajaDesplazamiento) return;
 
-    const elementoObjetivo = cajaActiva.querySelector(`[data-fila-mes="${parseInt(ultimoMesSalida, 10)}"]`);
+    const elementoObjetivo = cajaDesplazamiento.querySelector(`[data-fila-mes="${parseInt(ultimoMesSalida, 10)}"]`);
     if (!elementoObjetivo) return;
 
+    ignorarScrollHasta = Date.now() + 700;
     requestAnimationFrame(() => {
-      const rectCaja = cajaActiva.getBoundingClientRect();
+      const rectCaja = cajaDesplazamiento.getBoundingClientRect();
       const rectElemento = elementoObjetivo.getBoundingClientRect();
-      const desplazamiento = rectElemento.top - rectCaja.top + cajaActiva.scrollTop;
-      const destino = desplazamiento - cajaActiva.clientHeight / 2 + elementoObjetivo.clientHeight / 2;
-      cajaActiva.scrollTo({ top: Math.max(0, destino), behavior: 'smooth' });
+      const desplazamiento = rectElemento.top - rectCaja.top + cajaDesplazamiento.scrollTop;
+      const destino = desplazamiento - cajaDesplazamiento.clientHeight / 2 + elementoObjetivo.clientHeight / 2;
+      cajaDesplazamiento.scrollTo({ top: Math.max(0, destino), behavior: 'smooth' });
     });
   }
 
   function renderizarCuerpoTabla() {
-    if (!referencias.cuerpoTabla || !referencias.listaTarjetas) return;
+    if (!referencias.cuerpoTabla) return;
     const mesObjetivo = parseInt(ultimoMesSalida, 10);
 
     referencias.subtitulo.textContent =
       modoVista === 'anual' ? 'Resumen condensado por año' : 'Detalle mensual (Sistema Francés)';
     referencias.encabezadoPeriodo.textContent = modoVista === 'anual' ? 'Año' : 'Mes';
 
-    referencias.botonMensual.className = `px-2.5 sm:px-2 py-1.5 sm:py-1 rounded-md transition-all active:scale-95 ${
+    referencias.botonMensual.className = `px-3 sm:px-2.5 py-1.5 sm:py-1 rounded-md transition-all active:scale-95 ${
       modoVista === 'mensual' ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-bold' : 'text-[var(--text-muted)]'
     }`;
-    referencias.botonAnual.className = `px-2.5 sm:px-2 py-1.5 sm:py-1 rounded-md transition-all active:scale-95 ${
+    referencias.botonAnual.className = `px-3 sm:px-2.5 py-1.5 sm:py-1 rounded-md transition-all active:scale-95 ${
       modoVista === 'anual' ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-bold' : 'text-[var(--text-muted)]'
     }`;
 
     referencias.controlesMensuales.classList.toggle('hidden', modoVista !== 'mensual');
     referencias.controlesMensuales.classList.toggle('flex', modoVista === 'mensual');
 
-    referencias.botonSeguir.className = `h-8 sm:h-7 px-2.5 sm:px-2 rounded-lg text-[10.5px] font-bold border transition-all active:scale-95 ${
-      seguimientoAutomatico
-        ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]'
-        : 'hover:bg-[var(--surface-hover)] text-[var(--text-muted)] border-[var(--border)]'
-    }`;
-    referencias.iconoSeguir.className = `fa-solid ${seguimientoAutomatico ? 'fa-crosshairs' : 'fa-circle'} text-[8px] mr-1`;
+    actualizarEstadoBotonSeguir();
 
     if (modoVista === 'anual') {
       const resumenAnual = calcularResumenAnual(ultimoCronograma);
@@ -91,56 +109,34 @@
           return `
             <tr
               class="border-b transition-colors hover:bg-[var(--surface-hover)]"
-              style="border-color: var(--border); background: ${esAnioSalida ? 'var(--success-bg)' : 'transparent'}; font-weight: ${esAnioSalida ? 700 : 400}"
+              style="border-color: var(--border); background: ${esAnioSalida ? 'var(--success-bg)' : 'transparent'}; font-weight: ${esAnioSalida ? 700 : 500}"
             >
-              <td class="px-2.5 sm:px-3 py-2 tabular-nums">
+              <td class="px-2.5 sm:px-3 py-2.5 tabular-nums">
                 ${
                   esAnioSalida
-                    ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] sm:text-[9.5px] font-extrabold bg-emerald-600 text-white">
-                        Año ${fila.anio} (Salida en m${ultimoMesSalida})
-                      </span>`
-                    : `Año ${fila.anio} (m${fila.mesInicio} - m${fila.mesFin})`
+                    ? `<div class="flex flex-wrap items-center gap-1.5">
+                        <span class="font-extrabold">Año ${fila.anio}</span>
+                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] sm:text-[12px] font-extrabold bg-emerald-600 text-white">
+                          Salida m${ultimoMesSalida}
+                        </span>
+                      </div>`
+                    : `<span class="font-semibold">Año ${fila.anio}</span>`
                 }
               </td>
-              <td class="px-2.5 sm:px-3 py-2 tabular-nums">${formatearMonto(fila.saldoInicial)}</td>
-              <td class="px-2.5 sm:px-3 py-2 tabular-nums font-semibold">${formatearMonto(fila.totalCuotas)}</td>
-              <td class="px-2.5 sm:px-3 py-2 tabular-nums font-medium" style="color: var(--warning-text)">
+              <td class="hidden sm:table-cell px-3 py-2.5 tabular-nums">${formatearMonto(fila.saldoInicial)}</td>
+              <td class="px-2 sm:px-3 py-2.5 tabular-nums font-bold">${formatearMonto(fila.totalCuotas)}</td>
+              <td class="sm:hidden px-2 py-2.5 tabular-nums leading-tight">
+                <div class="font-bold" style="color: var(--warning-text)">${formatearMonto(fila.totalInteres)}</div>
+                <div class="font-bold mt-0.5" style="color: var(--info-text)">${formatearMonto(fila.totalCapital)}</div>
+              </td>
+              <td class="hidden sm:table-cell px-3 py-2.5 tabular-nums font-semibold" style="color: var(--warning-text)">
                 ${formatearMonto(fila.totalInteres)}
               </td>
-              <td class="px-2.5 sm:px-3 py-2 tabular-nums font-medium" style="color: var(--info-text)">
+              <td class="hidden sm:table-cell px-3 py-2.5 tabular-nums font-semibold" style="color: var(--info-text)">
                 ${formatearMonto(fila.totalCapital)}
               </td>
-              <td class="px-2.5 sm:px-3 py-2 tabular-nums font-bold">${formatearMonto(fila.saldoFinal)}</td>
+              <td class="px-2.5 sm:px-3 py-2.5 tabular-nums font-bold text-right sm:text-left">${formatearMonto(fila.saldoFinal)}</td>
             </tr>
-          `;
-        })
-        .join('');
-
-      referencias.listaTarjetas.innerHTML = resumenAnual
-        .map((fila) => {
-          const esAnioSalida = anioSalida === fila.anio;
-          return `
-            <article
-              class="p-3 border-b space-y-2"
-              style="border-color: var(--border); background: ${esAnioSalida ? 'var(--success-bg)' : 'transparent'}"
-            >
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11.5px] font-bold">
-                  ${
-                    esAnioSalida
-                      ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-emerald-600 text-white">Año ${fila.anio} (Salida m${ultimoMesSalida})</span>`
-                      : `Año ${fila.anio} (m${fila.mesInicio} - m${fila.mesFin})`
-                  }
-                </span>
-                <span class="text-[11px] font-bold tabular-nums">Saldo: ${formatearMonto(fila.saldoFinal)}</span>
-              </div>
-              <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[10.5px]">
-                <div class="flex justify-between gap-1"><span style="color: var(--text-subtle)">Cuotas:</span><strong class="tabular-nums">${formatearMonto(fila.totalCuotas)}</strong></div>
-                <div class="flex justify-between gap-1"><span style="color: var(--text-subtle)">Inicial:</span><span class="tabular-nums">${formatearMonto(fila.saldoInicial)}</span></div>
-                <div class="flex justify-between gap-1"><span style="color: var(--text-subtle)">Interés:</span><span class="tabular-nums font-semibold" style="color: var(--warning-text)">${formatearMonto(fila.totalInteres)}</span></div>
-                <div class="flex justify-between gap-1"><span style="color: var(--text-subtle)">Capital:</span><span class="tabular-nums font-semibold" style="color: var(--info-text)">${formatearMonto(fila.totalCapital)}</span></div>
-              </div>
-            </article>
           `;
         })
         .join('');
@@ -160,58 +156,35 @@
             <tr
               data-fila-mes="${fila.mes}"
               class="border-b transition-colors hover:bg-[var(--surface-hover)]"
-              style="border-color: var(--border); background: ${esMesSalida ? 'var(--success-bg)' : 'transparent'}; font-weight: ${esMesSalida ? 700 : 400}"
+              style="border-color: var(--border); background: ${esMesSalida ? 'var(--success-bg)' : 'transparent'}; font-weight: ${esMesSalida ? 700 : 500}"
             >
-              <td class="px-2.5 sm:px-3 py-1.5 tabular-nums">
+              <td class="px-2.5 sm:px-3 py-2 tabular-nums">
                 ${
                   esMesSalida
-                    ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] sm:text-[9.5px] font-extrabold bg-emerald-600 text-white">
-                        <i class="fa-solid fa-door-open text-[8px]"></i>
-                        Mes ${fila.mes} (Salida)
-                      </span>`
-                    : `Mes ${fila.mes}`
+                    ? `<div class="flex flex-wrap items-center gap-1.5">
+                        <span class="font-extrabold">Mes ${fila.mes}</span>
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] sm:text-[12px] font-extrabold bg-emerald-600 text-white">
+                          <i class="fa-solid fa-door-open text-[10px]"></i>
+                          Salida
+                        </span>
+                      </div>`
+                    : `<span class="font-semibold">Mes ${fila.mes}</span>`
                 }
               </td>
-              <td class="px-2.5 sm:px-3 py-1.5 tabular-nums">${formatearMonto(fila.saldoInicial)}</td>
-              <td class="px-2.5 sm:px-3 py-1.5 tabular-nums">${formatearMonto(fila.cuota)}</td>
-              <td class="px-2.5 sm:px-3 py-1.5 tabular-nums font-medium" style="color: var(--warning-text)">
+              <td class="hidden sm:table-cell px-3 py-2 tabular-nums">${formatearMonto(fila.saldoInicial)}</td>
+              <td class="px-2 sm:px-3 py-2 tabular-nums font-semibold">${formatearMonto(fila.cuota)}</td>
+              <td class="sm:hidden px-2 py-2 tabular-nums leading-tight">
+                <div class="font-bold" style="color: var(--warning-text)">${formatearMonto(fila.interes)}</div>
+                <div class="font-bold mt-0.5" style="color: var(--info-text)">${formatearMonto(fila.capitalAmortizado)}</div>
+              </td>
+              <td class="hidden sm:table-cell px-3 py-2 tabular-nums font-semibold" style="color: var(--warning-text)">
                 ${formatearMonto(fila.interes)}
               </td>
-              <td class="px-2.5 sm:px-3 py-1.5 tabular-nums font-medium" style="color: var(--info-text)">
+              <td class="hidden sm:table-cell px-3 py-2 tabular-nums font-semibold" style="color: var(--info-text)">
                 ${formatearMonto(fila.capitalAmortizado)}
               </td>
-              <td class="px-2.5 sm:px-3 py-1.5 tabular-nums font-semibold">${formatearMonto(fila.saldoFinal)}</td>
+              <td class="px-2.5 sm:px-3 py-2 tabular-nums font-bold text-right sm:text-left">${formatearMonto(fila.saldoFinal)}</td>
             </tr>
-          `;
-        })
-        .join('');
-
-      referencias.listaTarjetas.innerHTML = filasFiltradas
-        .map((fila) => {
-          const esMesSalida = fila.mes === mesObjetivo;
-          return `
-            <article
-              data-fila-mes="${fila.mes}"
-              class="p-3 border-b space-y-2"
-              style="border-color: var(--border); background: ${esMesSalida ? 'var(--success-bg)' : 'transparent'}"
-            >
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11.5px] font-bold">
-                  ${
-                    esMesSalida
-                      ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-emerald-600 text-white"><i class="fa-solid fa-door-open text-[8px]"></i> Mes ${fila.mes} (Salida)</span>`
-                      : `Mes ${fila.mes}`
-                  }
-                </span>
-                <span class="text-[11px] font-bold tabular-nums">Saldo: ${formatearMonto(fila.saldoFinal)}</span>
-              </div>
-              <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[10.5px]">
-                <div class="flex justify-between gap-1"><span style="color: var(--text-subtle)">Cuota:</span><strong class="tabular-nums">${formatearMonto(fila.cuota)}</strong></div>
-                <div class="flex justify-between gap-1"><span style="color: var(--text-subtle)">Inicial:</span><span class="tabular-nums">${formatearMonto(fila.saldoInicial)}</span></div>
-                <div class="flex justify-between gap-1"><span style="color: var(--text-subtle)">Interés:</span><span class="tabular-nums font-semibold" style="color: var(--warning-text)">${formatearMonto(fila.interes)}</span></div>
-                <div class="flex justify-between gap-1"><span style="color: var(--text-subtle)">Capital:</span><span class="tabular-nums font-semibold" style="color: var(--info-text)">${formatearMonto(fila.capitalAmortizado)}</span></div>
-              </div>
-            </article>
           `;
         })
         .join('');
@@ -227,59 +200,68 @@
     contenedorTabla = contenedor;
     contenedor.innerHTML = `
       <section class="panel-tarjeta overflow-hidden">
-        <div class="p-3 border-b flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border)">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-6 h-6 rounded-lg grid place-items-center text-[10px] shrink-0" style="background: var(--accent-soft); color: var(--accent)">
-              <i class="fa-solid fa-table-list"></i>
-            </span>
-            <div class="min-w-0">
-              <h3 class="text-[12px] sm:text-[12.5px] font-bold leading-tight truncate">Cronograma de Pagos</h3>
-              <p id="subtitulo-tabla" class="text-[9.5px] truncate" style="color: var(--text-subtle)">
-                Resumen condensado por año
-              </p>
+        <div class="p-3 sm:p-3.5 border-b flex flex-col md:flex-row md:items-center md:justify-between gap-2.5" style="border-color: var(--border)">
+          <div class="flex items-center justify-between gap-2 min-w-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-lg grid place-items-center text-[12px] shrink-0" style="background: var(--accent-soft); color: var(--accent)">
+                <i class="fa-solid fa-table-list"></i>
+              </span>
+              <div class="min-w-0">
+                <h3 class="text-[16px] sm:text-[17px] font-extrabold leading-tight truncate">Cronograma de Pagos</h3>
+                <p id="subtitulo-tabla" class="text-[12.5px] font-medium truncate" style="color: var(--text-subtle)">
+                  Resumen condensado por año
+                </p>
+              </div>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto justify-between sm:justify-end">
-            <div class="flex items-center rounded-lg border p-0.5 text-[10.5px] font-semibold" style="background: var(--surface-2); border-color: var(--border)">
-              <button type="button" id="boton-vista-mensual">Mensual</button>
-              <button type="button" id="boton-vista-anual">Anual</button>
-            </div>
-
-            <div id="controles-vista-mensual" class="hidden items-center gap-1.5">
+          <div class="flex flex-wrap items-center justify-between md:justify-end gap-2">
+            <div id="controles-vista-mensual" class="hidden items-center gap-1.5 flex-1 md:flex-initial">
               <input
                 type="number"
                 inputmode="numeric"
                 id="busqueda-mes-tabla"
                 placeholder="Mes..."
                 value=""
-                class="w-16 sm:w-20 h-8 sm:h-7 px-2 sm:px-1.5 rounded-lg text-[11px] sm:text-[10.5px] font-medium outline-none border focus:ring-1"
+                class="w-20 h-9 sm:h-8 px-2.5 rounded-lg text-[13.5px] font-semibold outline-none border focus:ring-1"
                 style="background: var(--surface-2); border-color: var(--border); color: var(--text); --tw-ring-color: var(--accent)"
               />
 
               <button type="button" id="boton-seguir-salida">
-                <i id="icono-seguir-salida" class="fa-solid fa-crosshairs text-[8px] mr-1"></i>
+                <i id="icono-seguir-salida" class="fa-solid fa-crosshairs text-[10px] mr-1"></i>
                 Seguir salida
               </button>
+            </div>
+
+            <div class="flex items-center rounded-lg border p-0.5 text-[13px] font-bold shrink-0 ml-auto md:ml-0" style="background: var(--surface-2); border-color: var(--border)">
+              <button type="button" id="boton-vista-mensual">Mensual</button>
+              <button type="button" id="boton-vista-anual">Anual</button>
             </div>
           </div>
         </div>
 
-        <div id="lista-tarjetas-amortizacion" class="sm:hidden overflow-y-auto barra-desplazamiento" style="max-height: 360px"></div>
-
-        <div id="caja-desplazamiento-tabla" class="hidden sm:block w-full overflow-x-auto barra-desplazamiento" style="max-height: 320px">
-          <table class="w-full text-left border-collapse text-[10.5px] sm:text-[11px] min-w-[560px]">
+        <div id="caja-desplazamiento-tabla" class="w-full overflow-x-auto barra-desplazamiento" style="max-height: 380px">
+          <table class="w-full text-left border-collapse text-[13px] sm:text-[14px] sm:min-w-[680px]">
             <thead
-              class="sticky top-0 z-10 text-[9px] sm:text-[9.5px] font-bold uppercase tracking-wider"
+              class="sticky top-0 z-10 text-[11.5px] sm:text-[12px] font-bold uppercase tracking-wider"
               style="background: var(--surface-2); color: var(--text-subtle)"
             >
               <tr>
-                <th id="encabezado-periodo" class="px-2.5 sm:px-3 py-2">Año</th>
-                <th class="px-2.5 sm:px-3 py-2">Saldo Inicial</th>
-                <th class="px-2.5 sm:px-3 py-2">Cuota Pagada</th>
-                <th class="px-2.5 sm:px-3 py-2">Interés (Costo)</th>
-                <th class="px-2.5 sm:px-3 py-2">Capital Amortizado</th>
-                <th class="px-2.5 sm:px-3 py-2">Saldo Deudor</th>
+                <th id="encabezado-periodo" class="px-2.5 sm:px-3 py-2.5">Año</th>
+                <th class="hidden sm:table-cell px-3 py-2.5">Saldo Inicial</th>
+                <th class="px-2 sm:px-3 py-2.5">
+                  <span class="sm:hidden">Cuota</span>
+                  <span class="hidden sm:inline">Cuota Pagada</span>
+                </th>
+                <th class="sm:hidden px-2 py-2.5">
+                  <span style="color: var(--warning-text)">Interés</span> / <span style="color: var(--info-text)">Capital</span>
+                </th>
+                <th class="hidden sm:table-cell px-3 py-2.5">Interés (Costo)</th>
+                <th class="hidden sm:table-cell px-3 py-2.5">Capital Amortizado</th>
+                <th class="px-2.5 sm:px-3 py-2.5 text-right sm:text-left">
+                  <span class="sm:hidden">Saldo</span>
+                  <span class="hidden sm:inline">Saldo Deudor</span>
+                </th>
               </tr>
             </thead>
             <tbody id="cuerpo-tabla-amortizacion"></tbody>
@@ -297,7 +279,6 @@
       entradaBusqueda: contenedor.querySelector('#busqueda-mes-tabla'),
       botonSeguir: contenedor.querySelector('#boton-seguir-salida'),
       iconoSeguir: contenedor.querySelector('#icono-seguir-salida'),
-      listaTarjetas: contenedor.querySelector('#lista-tarjetas-amortizacion'),
       cajaTabla: contenedor.querySelector('#caja-desplazamiento-tabla'),
       cuerpoTabla: contenedor.querySelector('#cuerpo-tabla-amortizacion'),
     };
@@ -319,7 +300,19 @@
 
     referencias.botonSeguir.addEventListener('click', () => {
       seguimientoAutomatico = !seguimientoAutomatico;
-      renderizarCuerpoTabla();
+      actualizarEstadoBotonSeguir();
+      if (seguimientoAutomatico) {
+        desplazarAlMesSalida();
+      }
+    });
+
+    referencias.cajaTabla.addEventListener('scroll', () => {
+      if (modoVista !== 'mensual' || !seguimientoAutomatico) return;
+      if (Date.now() < ignorarScrollHasta) return;
+      if (!esMesSalidaVisibleEnTabla()) {
+        seguimientoAutomatico = false;
+        actualizarEstadoBotonSeguir();
+      }
     });
   }
 
