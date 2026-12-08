@@ -1,0 +1,16 @@
+# Configuración del Simulador Anticrético
+tema: dark
+vistaActiva: decision
+
+supuestos:
+  monto: 200000
+  tasaAnual: 6
+  plazoMeses: 60
+  mesSalida: 24
+  alquilerReferencia: 2500
+  costosAdicionales: 0
+
+capacidadPago:
+  ingresoMensual: 0
+
+escenariosGuardados: []

@@ -14,26 +14,29 @@ Calculadora financiera en HTML, CSS y JavaScript modular para evaluar si convien
 ## Estructura
 
 - `index.html`: punto de entrada.
+- `configuracion.yaml`: configuración inicial del simulador (tema, supuestos, ingreso mensual y escenarios).
 - `css/entrada.css`: estilos base y directivas de Tailwind.
 - `css/estilos.css`: hoja de estilos compilada.
+- `herramientas/servidorDesarrollo.js`: servidor HTTP local y observador de Tailwind para `npm run dev`.
 - `js/motorFinanciero.js`: fórmulas financieras, formateo y exportación CSV.
+- `js/gestorYaml.js`: lectura, escritura, exportación e importación de configuración en YAML.
 - `js/gestorTema.js`: persistencia y cambio de tema.
 - `js/principal.js`: estado general y coordinación de vistas.
 - `js/componentes/`: módulos de interfaz (`barraLateral.js`, `barraSuperior.js`, `tarjetaDecision.js`, `comparativaCostos.js`, `tarjetaIndicador.js`, `liquidacionContable.js`, `tablaAmortizacion.js`, `paginaAnalisis.js`, `modalGuia.js`).
 
 ## Uso
 
-Para usar la aplicación basta abrir `index.html` en el navegador.
-
-Si modificas clases de Tailwind en `index.html` o en `js/` y necesitas regenerar `css/estilos.css`:
+Para usar la aplicación basta abrir `index.html` en el navegador, o iniciar el entorno local de desarrollo:
 
 ```bash
 npm install
+npm run dev
+```
+
+Para compilar Tailwind CSS manualmente en `css/estilos.css`:
+
+```bash
 npm run compilar-css
 ```
 
-Para recompilar automáticamente mientras editas:
-
-```bash
-npm run observar-css
-```
+Desde el menú `Más` de la barra superior puedes exportar (`Guardar YAML`) o importar (`Cargar YAML`) tus configuraciones en un archivo `.yaml`.

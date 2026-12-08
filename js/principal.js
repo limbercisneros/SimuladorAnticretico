@@ -2,7 +2,14 @@
   'use strict';
 
   const { VALORES_INICIALES, calcularSimulacion, exportarCSV, formatearMoneda } = espacio.motorFinanciero;
-  const { inicializarTema, alternarTema } = espacio.gestorTema;
+  const {
+    guardarConfiguracionLocal,
+    cargarConfiguracionLocal,
+    cargarConfiguracionBaseArchivo,
+    descargarConfiguracionYaml,
+    leerArchivoConfiguracionYaml,
+  } = espacio.gestorYaml;
+  const { inicializarTema, aplicarTema, alternarTema } = espacio.gestorTema;
   const { inicializarBarraLateral, sincronizarBarraLateral, alternarBarraLateralMovil } = espacio.barraLateral;
   const { inicializarBarraSuperior, actualizarBarraSuperior } = espacio.barraSuperior;
   const { renderizarTarjetaDecision } = espacio.tarjetaDecision;
@@ -38,10 +45,18 @@
     };
   }
 
+  function aplicarConfiguracion(configuracion) {
+    if (!configuracion) return;
+    Object.assign(estado, configuracion);
+    estado.temaActual = aplicarTema(configuracion.temaActual);
+  }
+
   function actualizarAplicacion() {
     if (Number(estado.mesSalida) > Number(estado.plazoMeses)) {
       estado.mesSalida = Number(estado.plazoMeses);
     }
+
+    guardarConfiguracionLocal(estado);
 
     resultadoActual = calcularSimulacion(
       estado.monto,
@@ -167,8 +182,23 @@
     actualizarAplicacion();
   }
 
+  async function manejarImportarYaml(archivo) {
+    try {
+      const configuracionImportada = await leerArchivoConfiguracionYaml(archivo);
+      aplicarConfiguracion(configuracionImportada);
+      actualizarAplicacion();
+    } catch (_) {
+      window.alert('No se pudo leer el archivo YAML seleccionado.');
+    }
+  }
+
   function iniciarAplicacion() {
-    estado.temaActual = inicializarTema();
+    const configGuardada = cargarConfiguracionLocal();
+    if (configGuardada) {
+      aplicarConfiguracion(configGuardada);
+    } else {
+      estado.temaActual = inicializarTema();
+    }
 
     const raiz = document.getElementById('raiz');
     raiz.innerHTML = `
@@ -218,9 +248,12 @@
     inicializarBarraSuperior(referenciasDom.barraSuperior, {
       alAbrirMenuMovil: () => alternarBarraLateralMovil(true),
       alExportarCsv: manejarExportarCsv,
+      alExportarYaml: () => descargarConfiguracionYaml(estado),
+      alImportarYaml: manejarImportarYaml,
       alAbrirGuia: () => mostrarModalGuia(true),
       alAlternarTema: () => {
         estado.temaActual = alternarTema();
+        guardarConfiguracionLocal(estado);
         actualizarBarraSuperior(estado.vistaActiva, estado.temaActual);
       },
       alCambiarVista: (nuevaVista) => {
@@ -243,6 +276,15 @@
     inicializarModalGuia(referenciasDom.contenedorModalGuia);
 
     actualizarAplicacion();
+
+    if (!configGuardada) {
+      cargarConfiguracionBaseArchivo().then((configBase) => {
+        if (configBase) {
+          aplicarConfiguracion(configBase);
+          actualizarAplicacion();
+        }
+      });
+    }
   }
 
   document.addEventListener('DOMContentLoaded', iniciarAplicacion);

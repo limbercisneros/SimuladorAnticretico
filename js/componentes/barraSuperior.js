@@ -57,9 +57,17 @@
               <i class="fa-solid fa-ellipsis"></i><span class="hidden xs:inline">Más</span>
             </summary>
             <div
-              class="absolute right-0 top-10 w-44 p-1.5 rounded-xl border shadow-lg z-50 space-y-0.5"
+              class="absolute right-0 top-10 w-48 p-1.5 rounded-xl border shadow-lg z-50 space-y-0.5"
               style="background: var(--surface); border-color: var(--border)"
             >
+              <button type="button" id="boton-exportar-yaml" class="w-full px-2.5 py-2 sm:py-1.5 rounded-lg text-left text-[11.5px] sm:text-[11px] hover:bg-[var(--surface-hover)]">
+                <i class="fa-solid fa-file-arrow-down w-4"></i> Guardar YAML
+              </button>
+              <button type="button" id="boton-importar-yaml" class="w-full px-2.5 py-2 sm:py-1.5 rounded-lg text-left text-[11.5px] sm:text-[11px] hover:bg-[var(--surface-hover)]">
+                <i class="fa-solid fa-file-arrow-up w-4"></i> Cargar YAML
+              </button>
+              <input type="file" id="entrada-archivo-yaml" accept=".yaml,.yml" class="hidden" />
+              <hr class="my-1" style="border-color: var(--border)" />
               <button type="button" id="boton-guia-calculo" class="w-full px-2.5 py-2 sm:py-1.5 rounded-lg text-left text-[11.5px] sm:text-[11px] hover:bg-[var(--surface-hover)]">
                 <i class="fa-regular fa-circle-question w-4"></i> Guía de cálculo
               </button>
@@ -79,10 +87,29 @@
       menuDesplegable: contenedor.querySelector('#menu-mas-acciones'),
       botonesVista: Array.from(contenedor.querySelectorAll('[data-vista]')),
       iconoTema: contenedor.querySelector('#icono-tema'),
+      entradaArchivoYaml: contenedor.querySelector('#entrada-archivo-yaml'),
     };
 
     contenedor.querySelector('#boton-abrir-menu-movil').addEventListener('click', acciones.alAbrirMenuMovil);
     contenedor.querySelector('#boton-exportar-csv').addEventListener('click', acciones.alExportarCsv);
+
+    contenedor.querySelector('#boton-exportar-yaml').addEventListener('click', () => {
+      elementos.menuDesplegable.open = false;
+      acciones.alExportarYaml();
+    });
+
+    contenedor.querySelector('#boton-importar-yaml').addEventListener('click', () => {
+      elementos.menuDesplegable.open = false;
+      elementos.entradaArchivoYaml.value = '';
+      elementos.entradaArchivoYaml.click();
+    });
+
+    elementos.entradaArchivoYaml.addEventListener('change', (evento) => {
+      const archivo = evento.target.files && evento.target.files[0];
+      if (archivo) {
+        acciones.alImportarYaml(archivo);
+      }
+    });
 
     elementos.botonesVista.forEach((boton) => {
       boton.addEventListener('click', () => acciones.alCambiarVista(boton.dataset.vista));
