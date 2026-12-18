@@ -64,7 +64,7 @@
   function obtenerIconoSvg(nombre, claseCss = 'w-4 h-4', estilo = '') {
     const trazos = TRAZOS_ICONOS[nombre] || '';
     const atributoEstilo = estilo ? ` style="${estilo}"` : '';
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 ${claseCss}" aria-hidden="true"${atributoEstilo}>${trazos}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 ${claseCss}" aria-hidden="true"${atributoEstilo}>${trazos}</svg>`;
   }
 
   espacio.iconos = {

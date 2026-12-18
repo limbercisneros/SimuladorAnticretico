@@ -22,68 +22,64 @@
       ? formatearMoneda(Math.abs(datosSalida.ahorroTotal))
       : 'Ingresa un alquiler';
 
+    const claseBadgeResultado = !tieneAlquilerReferencia
+      ? 'estado-badge'
+      : esVentajoso
+        ? 'estado-badge ok'
+        : 'estado-badge warn';
+
     return `
-      <section
-        class="rounded-2xl p-4 sm:p-5 h-full flex flex-col justify-between relative overflow-hidden"
-        style="background: var(--hero-bg); color: var(--hero-text); box-shadow: var(--shadow-md)"
-      >
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="text-[12.5px] sm:text-[13px] font-bold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--hero-muted)">
-              ${obtenerIconoSvg('veredicto', 'w-4 h-4')}
-              Decisión para una permanencia de ${mesSalida} meses
+      <section class="group-card h-full flex flex-col justify-between overflow-hidden">
+        <div class="p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="micro-titulo flex items-center gap-1.5">
+              ${obtenerIconoSvg('veredicto', 'w-3.5 h-3.5', 'color: var(--text-muted)')}
+              Decisión · permanencia de ${mesSalida} meses
             </span>
-            <span class="px-2.5 py-0.5 rounded-full text-[12px] font-bold tracking-wide shrink-0" style="background: var(--hero-badge)">
-              Crédito: ${plazoTotalMeses} meses
-            </span>
+            <span class="kbd-chip">Crédito: ${plazoTotalMeses}m</span>
           </div>
 
-          <div class="my-2">
-            <p class="text-[13.5px] sm:text-[14px] font-bold uppercase tracking-wide" style="color: var(--hero-muted)">${etiquetaResultado}</p>
-            <div class="flex flex-wrap items-baseline gap-2.5 sm:gap-3 mt-1 min-w-0">
-              <p
-                ${atributoMontoRecortable(valorResultado)}
-                class="max-w-full text-[30px] 2xs:text-[34px] xs:text-[38px] sm:text-[44px] font-black tracking-tight tabular-nums leading-none whitespace-nowrap truncate"
-              >
-                ${valorResultado}
-              </p>
-              ${
-                tieneAlquilerReferencia
-                  ? `<span class="text-[13.5px] sm:text-[14px] font-bold px-2.5 py-1 rounded shrink-0 ${
-                      esVentajoso ? 'bg-emerald-950/35 text-emerald-100' : 'bg-amber-950/35 text-amber-100'
-                    }">
-                      ${esVentajoso ? 'ahorro total' : 'sobrecosto total'}
-                    </span>`
-                  : ''
-              }
-            </div>
+          <p class="text-[13px] font-normal" style="color: var(--text-muted)">${etiquetaResultado}</p>
+          <div class="flex flex-wrap items-baseline gap-2.5 mt-1 min-w-0">
+            <p
+              ${atributoMontoRecortable(valorResultado)}
+              class="max-w-full text-[28px] 2xs:text-[32px] sm:text-[36px] font-semibold tracking-tight tabular-nums leading-tight whitespace-nowrap truncate"
+              style="color: var(--text-primary)"
+            >
+              ${valorResultado}
+            </p>
+            ${
+              tieneAlquilerReferencia
+                ? `<span class="${claseBadgeResultado} shrink-0">
+                    ${esVentajoso ? 'Ahorro total' : 'Sobrecosto total'}
+                  </span>`
+                : ''
+            }
           </div>
         </div>
 
-        <div class="mt-3 pt-3 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[14px]">
-          <div class="min-w-0">
-            <span class="block text-[12.5px] font-semibold" style="color: var(--hero-muted)">
-              Compromiso mensual:
-            </span>
+        <div class="grid grid-cols-1 sm:grid-cols-2" style="border-top: 1px solid var(--border-divider); background: var(--bg-group-solid)">
+          <div class="px-5 py-3.5 min-w-0">
+            <span class="block text-[11.5px]" style="color: var(--text-muted)">Compromiso mensual</span>
             <p
               ${atributoMontoRecortable(`${formatearMoneda(cuotaMensual)}/mes`)}
-              class="text-[15px] sm:text-[16px] font-bold text-white/95 mt-0.5 leading-snug"
+              class="text-[13.5px] mt-0.5 tabular-nums"
+              style="color: var(--text-secondary)"
             >
-              <strong>${formatearMoneda(cuotaMensual)}/mes</strong> durante ${mesSalida} meses.
+              <strong class="font-semibold" style="color: var(--text-primary)">${formatearMoneda(cuotaMensual)}/mes</strong> durante ${mesSalida} meses
             </p>
           </div>
 
           ${
             tieneAlquilerReferencia
-              ? `<div class="min-w-0">
-                  <span class="block text-[12.5px] font-semibold" style="color: var(--hero-muted)">
-                    Costo efectivo de vivienda:
-                  </span>
+              ? `<div class="px-5 py-3.5 min-w-0 sm:border-l" style="border-color: var(--border-divider)">
+                  <span class="block text-[11.5px]" style="color: var(--text-muted)">Costo efectivo de vivienda</span>
                   <p
                     ${atributoMontoRecortable(`${formatearMoneda(datosSalida.alquilerMensualEquivalente)}/mes`)}
-                    class="text-[15px] sm:text-[16px] font-bold text-white mt-0.5 leading-snug"
+                    class="text-[13.5px] mt-0.5 tabular-nums"
+                    style="color: var(--text-secondary)"
                   >
-                    <strong>${formatearMoneda(datosSalida.alquilerMensualEquivalente)}/mes</strong>, incluyendo costos adicionales.
+                    <strong class="font-semibold" style="color: var(--text-primary)">${formatearMoneda(datosSalida.alquilerMensualEquivalente)}/mes</strong> con adicionales
                   </p>
                 </div>`
               : ''

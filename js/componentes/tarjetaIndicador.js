@@ -5,10 +5,10 @@
   const { atributoMontoRecortable } = espacio.gestorMontos;
 
   const ESTILOS_POR_TIPO = {
-    predeterminado: { color: 'var(--text)', borde: 'var(--border)' },
-    advertencia: { color: 'var(--warning-text)', borde: 'var(--warning-border)' },
-    informativo: { color: 'var(--info-text)', borde: 'var(--info-border)' },
-    peligro: { color: 'var(--danger-text)', borde: 'var(--danger-border)' },
+    predeterminado: { color: 'var(--text-primary)', iconoColor: 'var(--text-muted)' },
+    advertencia: { color: 'var(--warning-text)', iconoColor: 'var(--warning)' },
+    informativo: { color: 'var(--success-text)', iconoColor: 'var(--success)' },
+    peligro: { color: 'var(--danger-text)', iconoColor: 'var(--danger)' },
   };
 
   /**
@@ -18,19 +18,19 @@
     const estilo = ESTILOS_POR_TIPO[tipoColor] || ESTILOS_POR_TIPO.predeterminado;
 
     return `
-      <div class="panel-tarjeta p-3.5 sm:p-4 flex flex-col justify-between min-w-0">
-        <div class="flex items-center justify-between text-[13.5px] sm:text-[14px] font-bold" style="color: var(--text-muted)">
+      <div class="group-card p-4 sm:px-5 sm:py-4 flex flex-col justify-between min-w-0">
+        <div class="flex items-center justify-between text-[12.5px] font-medium" style="color: var(--text-secondary)">
           <span class="truncate">${etiqueta}</span>
-          ${obtenerIconoSvg(icono, 'w-4 h-4 ml-1.5', `color: ${estilo.color}`)}
+          ${obtenerIconoSvg(icono, 'w-4 h-4 ml-1.5', `color: ${estilo.iconoColor}`)}
         </div>
         <p
           ${atributoMontoRecortable(valor)}
-          class="text-[22px] sm:text-[26px] font-extrabold mt-1.5 tabular-nums leading-tight tracking-tight whitespace-nowrap truncate"
+          class="text-[22px] sm:text-[24px] font-semibold mt-1.5 tabular-nums leading-tight tracking-tight whitespace-nowrap truncate"
           style="color: ${estilo.color}"
         >
           ${valor}
         </p>
-        <p class="text-[12.5px] font-medium mt-1.5 leading-snug" style="color: var(--text-subtle)">
+        <p class="text-[12px] mt-1 leading-snug" style="color: var(--text-muted)">
           ${pista}
         </p>
       </div>

@@ -210,10 +210,10 @@
           <div id="contenedor-barra-superior"></div>
 
           <div id="vista-decision">
-            <main class="p-3 sm:p-4 lg:p-5 max-w-[1160px] w-full mx-auto space-y-3.5">
+            <main class="p-4 sm:p-6 max-w-[1120px] w-full mx-auto space-y-6">
               <section id="resumen-impresion" class="hidden print:block border-b pb-3 text-sm" style="border-color: #ddd"></section>
-              <div id="fila-decision" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5"></div>
-              <div id="fila-indicadores" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+              <div id="fila-decision" class="grid grid-cols-1 lg:grid-cols-12 gap-4"></div>
+              <div id="fila-indicadores" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
               <div id="contenedor-liquidacion"></div>
               <div id="contenedor-tabla-amortizacion"></div>
             </main>

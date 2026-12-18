@@ -35,7 +35,7 @@
     {
       clave: 'mesSalida',
       icono: 'salida',
-      etiqueta: 'Mes de Salida (Desocupar)',
+      etiqueta: 'Mes de Salida',
       sufijo: 'mes',
       minimo: 1,
       maximo: 60,
@@ -52,15 +52,16 @@
     const maximo = maximoDinamico ?? config.maximo;
     const valorSeguro = limitarRango(Number(valorInicial) || config.minimo, config.minimo, maximo);
     const porcentaje = maximo > config.minimo ? ((valorSeguro - config.minimo) / (maximo - config.minimo)) * 100 : 0;
+    const anchoCampo = config.clave === 'monto' ? 'w-[92px]' : 'w-[60px]';
 
     return `
-      <div class="space-y-1">
-        <div class="flex items-center justify-between gap-2 text-[13.5px] sm:text-[14px] font-bold" style="color: var(--text-muted)">
-          <span class="flex items-center gap-1.5 min-w-0">
-            ${obtenerIconoSvg(config.icono, 'w-4 h-4', 'color: var(--accent)')}
+      <div class="px-3.5 py-3 space-y-1">
+        <div class="flex items-center justify-between gap-2 text-[13px] font-medium" style="color: var(--text-strong)">
+          <span class="flex items-center gap-2 min-w-0">
+            ${obtenerIconoSvg(config.icono, 'w-4 h-4', 'color: var(--text-muted)')}
             <span class="truncate">${config.etiqueta}</span>
           </span>
-          <div class="flex items-center gap-1 shrink-0">
+          <div class="flex items-center gap-1.5 shrink-0">
             <input
               type="number"
               inputmode="decimal"
@@ -69,10 +70,9 @@
               min="${config.minimo}"
               max="${maximo}"
               step="${config.paso}"
-              class="w-[88px] sm:w-24 h-8 px-2 rounded-lg text-right text-[14px] font-bold tabular-nums outline-none border focus:ring-1"
-              style="background: var(--surface-2); border-color: var(--border); color: var(--text); --tw-ring-color: var(--accent)"
+              class="input-caja ${anchoCampo} h-7 px-2 text-right text-[12.5px] tabular-nums"
             />
-            ${config.sufijo ? `<span class="text-[12px] font-semibold" style="color: var(--text-subtle)">${config.sufijo}</span>` : ''}
+            ${config.sufijo ? `<span class="text-[11px] font-medium min-w-[28px] text-right" style="color: var(--text-subtle)">${config.sufijo}</span>` : ''}
           </div>
         </div>
         <input
@@ -100,7 +100,7 @@
         <button
           type="button"
           data-atajo-salida="${atajo.salida}"
-          class="h-7 px-2 rounded-lg text-[10.5px] font-semibold border transition-all text-left truncate active:scale-95"
+          class="chip-selector h-8 px-2 text-center truncate"
         >
           ${atajo.etiqueta}
         </button>
@@ -108,127 +108,133 @@
     ).join('');
 
     const htmlDeslizadoresPrincipales = PARAMETROS_DESLIZANTES.slice(0, 3)
-      .map((cfg) => crearHtmlDeslizador(cfg, estadoInicial[cfg.clave]))
+      .map((cfg) => `<div style="border-top: 1px solid var(--border-divider)" class="first:border-t-0">${crearHtmlDeslizador(cfg, estadoInicial[cfg.clave])}</div>`)
       .join('');
 
     const configSalida = PARAMETROS_DESLIZANTES[3];
     const htmlDeslizadorSalida = `
-      <div class="p-3 rounded-xl border" style="background: var(--surface-2); border-color: var(--border)">
+      <div class="group-card overflow-hidden">
         ${crearHtmlDeslizador(configSalida, estadoInicial.mesSalida, estadoInicial.plazoMeses)}
-        <p class="text-[12px] font-medium mt-1 text-[var(--text-subtle)] leading-snug">
-          Al salir: recibes el <strong>100%</strong> y pagas el saldo deudor al banco.
-        </p>
+        <div class="px-3.5 py-2.5 text-[11.5px] leading-relaxed" style="border-top: 1px solid var(--border-divider); color: var(--text-muted)">
+          Al salir recibes el <span class="font-medium" style="color: var(--text-primary)">100%</span> y pagas el saldo deudor al banco.
+        </div>
       </div>
     `;
 
     contenedor.innerHTML = `
       <div
         id="fondo-barra-movil"
-        class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 lg:hidden transition-opacity hidden"
+        class="fixed inset-0 z-40 lg:hidden transition-opacity hidden"
+        style="background: var(--bg-backdrop)"
         aria-label="Cerrar parámetros"
       ></div>
 
       <aside
         id="panel-barra-lateral"
-        class="contenedor-barra-lateral fixed top-0 bottom-0 left-0 z-50 h-[100dvh] w-[90vw] max-w-[350px] sm:w-[340px] flex flex-col justify-between border-r shadow-2xl lg:shadow-none transition-transform duration-300 ease-out -translate-x-full lg:translate-x-0"
-        style="background: var(--sidebar-bg); border-color: var(--border)"
+        class="contenedor-barra-lateral panel-sidebar fixed top-0 bottom-0 left-0 z-50 h-[100dvh] w-[90vw] max-w-[350px] sm:w-[340px] flex flex-col justify-between transition-transform duration-300 ease-out -translate-x-full lg:translate-x-0"
       >
-        <div class="p-3.5 border-b flex items-center justify-between gap-2" style="border-color: var(--border)">
+        <div class="px-4 h-14 flex items-center justify-between gap-2 shrink-0" style="border-bottom: 1px solid var(--border-subtle)">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="grid place-items-center shrink-0" style="color: var(--accent)">
-              ${obtenerIconoSvg('calculadora', 'w-6 h-6')}
+            <div class="w-7 h-7 rounded-[7px] grid place-items-center shrink-0" style="background: var(--bg-btn-tonal); color: var(--text-primary)">
+              ${obtenerIconoSvg('calculadora', 'w-4 h-4')}
             </div>
             <div class="min-w-0">
-              <h1 class="text-[16px] font-extrabold leading-tight truncate">Supuestos del escenario</h1>
-              <p class="text-[12px] font-medium truncate" style="color: var(--text-subtle)">Cambia datos; el resultado se actualiza</p>
+              <h1 class="text-[13.5px] font-semibold leading-tight truncate" style="color: var(--text-primary)">Supuestos del escenario</h1>
+              <p class="text-[11px] truncate" style="color: var(--text-muted)">Edición en tiempo real</p>
             </div>
           </div>
 
           <button
             type="button"
             id="boton-cerrar-movil"
-            class="lg:hidden w-9 h-9 rounded-lg grid place-items-center border shrink-0 active:scale-95"
-            style="border-color: var(--border); color: var(--text-muted)"
+            class="btn-icono lg:hidden w-8 h-8 grid place-items-center shrink-0"
             aria-label="Cerrar"
           >
             ${obtenerIconoSvg('cerrar', 'w-4 h-4')}
           </button>
         </div>
 
-        <div class="p-3.5 flex-1 min-h-0 overflow-y-auto barra-desplazamiento space-y-4">
-          <div>
-            <label class="text-[12px] font-bold uppercase tracking-wider block mb-2" style="color: var(--text-subtle)">
-              Permanencia estimada
-            </label>
-            <div class="grid grid-cols-2 gap-1.5">
+        <div class="px-4 py-4 flex-1 min-h-0 overflow-y-auto barra-desplazamiento space-y-5">
+          <div class="space-y-2">
+            <span class="micro-titulo block px-0.5">Permanencia estimada</span>
+            <div class="group-card p-1 grid grid-cols-2 gap-1">
               ${botonesAtajos}
             </div>
           </div>
 
-          <hr style="border-color: var(--border)" />
-
-          ${htmlDeslizadoresPrincipales}
-          ${htmlDeslizadorSalida}
-
-          <div class="p-3 rounded-xl border" style="background: var(--info-bg); border-color: var(--info-border)">
-            <div class="flex items-center justify-between gap-2 text-[13.5px] sm:text-[14px] font-bold mb-1.5" style="color: var(--info-text)">
-              <span class="flex items-center gap-1.5 truncate">
-                ${obtenerIconoSvg('alquiler', 'w-4 h-4')}
-                <span class="truncate">Alquiler Referencia</span>
-              </span>
-              <div class="flex items-center gap-1 shrink-0">
-                <input
-                  type="number"
-                  inputmode="decimal"
-                  data-campo-directo="alquilerReferencia"
-                  value="${estadoInicial.alquilerReferencia}"
-                  min="0"
-                  max="50000"
-                  step="100"
-                  class="w-[88px] sm:w-24 h-8 px-2 rounded text-right text-[14px] font-bold tabular-nums outline-none border focus:ring-1"
-                  style="background: var(--surface); border-color: var(--border); color: var(--text); --tw-ring-color: var(--accent)"
-                />
-                <span class="text-[12px] font-semibold" style="color: var(--text-subtle)">Bs/m</span>
-              </div>
+          <div class="space-y-2">
+            <span class="micro-titulo block px-0.5">Crédito bancario</span>
+            <div class="group-card overflow-hidden">
+              ${htmlDeslizadoresPrincipales}
             </div>
-            <p class="text-[12px] font-medium text-[var(--text-subtle)] leading-snug">
-              Cuánto costaría alquilar este inmueble (calcula tu ahorro neto real).
-            </p>
           </div>
 
-          <div class="p-3 rounded-xl border" style="background: var(--surface-2); border-color: var(--border)">
-            <div class="flex items-center justify-between gap-2 text-[13.5px] sm:text-[14px] font-bold mb-1.5" style="color: var(--text-muted)">
-              <span class="flex items-center gap-1.5 truncate">
-                ${obtenerIconoSvg('recibo', 'w-4 h-4')}
-                <span class="truncate">Costos adicionales</span>
-              </span>
-              <div class="flex items-center gap-1 shrink-0">
-                <input
-                  type="number"
-                  inputmode="decimal"
-                  data-campo-directo="costosAdicionales"
-                  value="${estadoInicial.costosAdicionales}"
-                  min="0"
-                  max="500000"
-                  step="100"
-                  class="w-[88px] sm:w-24 h-8 px-2 rounded text-right text-[14px] font-bold tabular-nums outline-none border focus:ring-1"
-                  style="background: var(--surface); border-color: var(--border); color: var(--text); --tw-ring-color: var(--accent)"
-                />
-                <span class="text-[12px] font-semibold" style="color: var(--text-subtle)">Bs</span>
+          <div class="space-y-2">
+            <span class="micro-titulo block px-0.5">Salida del anticrético</span>
+            ${htmlDeslizadorSalida}
+          </div>
+
+          <div class="space-y-2">
+            <span class="micro-titulo block px-0.5">Comparativa y costos</span>
+            <div class="group-card overflow-hidden">
+              <div class="px-3.5 py-3 space-y-1">
+                <div class="flex items-center justify-between gap-2 text-[13px] font-medium" style="color: var(--text-strong)">
+                  <span class="flex items-center gap-2 min-w-0">
+                    ${obtenerIconoSvg('alquiler', 'w-4 h-4', 'color: var(--text-muted)')}
+                    <span class="truncate">Alquiler Referencia</span>
+                  </span>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <input
+                      type="number"
+                      inputmode="decimal"
+                      data-campo-directo="alquilerReferencia"
+                      value="${estadoInicial.alquilerReferencia}"
+                      min="0"
+                      max="50000"
+                      step="100"
+                      class="input-caja w-[78px] h-7 px-2 text-right text-[12.5px] tabular-nums"
+                    />
+                    <span class="text-[11px] font-medium min-w-[28px] text-right" style="color: var(--text-subtle)">Bs/m</span>
+                  </div>
+                </div>
+                <p class="text-[11.5px] leading-snug" style="color: var(--text-muted)">
+                  Alquiler equivalente del inmueble para medir ahorro neto.
+                </p>
+              </div>
+
+              <div class="px-3.5 py-3 space-y-1" style="border-top: 1px solid var(--border-divider)">
+                <div class="flex items-center justify-between gap-2 text-[13px] font-medium" style="color: var(--text-strong)">
+                  <span class="flex items-center gap-2 min-w-0">
+                    ${obtenerIconoSvg('recibo', 'w-4 h-4', 'color: var(--text-muted)')}
+                    <span class="truncate">Costos adicionales</span>
+                  </span>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <input
+                      type="number"
+                      inputmode="decimal"
+                      data-campo-directo="costosAdicionales"
+                      value="${estadoInicial.costosAdicionales}"
+                      min="0"
+                      max="500000"
+                      step="100"
+                      class="input-caja w-[78px] h-7 px-2 text-right text-[12.5px] tabular-nums"
+                    />
+                    <span class="text-[11px] font-medium min-w-[28px] text-right" style="color: var(--text-subtle)">Bs</span>
+                  </div>
+                </div>
+                <p class="text-[11.5px] leading-snug" style="color: var(--text-muted)">
+                  Notaría, seguro o comisión. Déjalo en <span class="font-mono-num" style="color: var(--text-secondary)">0</span> si no aplica.
+                </p>
               </div>
             </div>
-            <p class="text-[12px] font-medium text-[var(--text-subtle)] leading-snug">
-              Notaría, seguro, comisión o penalidad. Déjalo en <strong>0</strong> si no aplica.
-            </p>
           </div>
         </div>
 
-        <div class="p-3 border-t space-y-2" style="border-color: var(--border)">
+        <div class="px-4 py-3 space-y-2 shrink-0" style="border-top: 1px solid var(--border-subtle)">
           <button
             type="button"
             id="boton-aplicar-movil"
-            class="lg:hidden w-full h-10 rounded-lg text-[14px] font-bold flex items-center justify-center gap-1.5 active:scale-95"
-            style="background: var(--accent); color: var(--accent-contrast)"
+            class="btn-primario lg:hidden w-full h-9 flex items-center justify-center gap-1.5"
           >
             ${obtenerIconoSvg('confirmar', 'w-4 h-4')}
             Ver resultado
@@ -236,11 +242,13 @@
           <button
             type="button"
             id="boton-restablecer"
-            class="w-full h-9 rounded-lg border text-[13px] font-bold flex items-center justify-center gap-1.5 transition-all hover:bg-[var(--surface-hover)] active:scale-95"
-            style="border-color: var(--border); color: var(--text-muted)"
+            class="btn-cta-outlined w-full h-9 px-3 flex items-center justify-between gap-2"
           >
-            ${obtenerIconoSvg('reiniciar', 'w-3.5 h-3.5')}
-            Restablecer Valores Iniciales
+            <span class="flex items-center gap-2">
+              ${obtenerIconoSvg('reiniciar', 'w-3.5 h-3.5', 'color: var(--text-muted)')}
+              Restablecer valores
+            </span>
+            <span class="kbd-chip">Default</span>
           </button>
         </div>
       </aside>
@@ -370,10 +378,8 @@
 
     referencias.botonesAtajos.forEach((boton) => {
       const coincide = Number(estado.mesSalida) === Number(boton.dataset.atajoSalida);
-      boton.className = `h-9 sm:h-8 px-2.5 rounded-lg text-[13px] sm:text-[13.5px] font-bold border transition-all text-left truncate active:scale-95 ${
-        coincide
-          ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]'
-          : 'hover:bg-[var(--surface-hover)] text-[var(--text-muted)] border-[var(--border)]'
+      boton.className = `chip-selector h-8 px-2 text-center truncate ${
+        coincide ? 'active' : ''
       }`;
     });
   }

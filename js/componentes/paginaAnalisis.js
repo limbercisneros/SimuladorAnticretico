@@ -8,11 +8,14 @@
   let contenedorAnalisis = null;
   let referencias = {};
 
+  const CIRCUNFERENCIA_ANILLO = 2 * Math.PI * 10;
+
   function obtenerEstadoCapacidad(proporcionCuota) {
     if (proporcionCuota === null) {
       return {
         etiqueta: 'Ingresa tus ingresos',
         color: 'var(--text-subtle)',
+        arcoColor: 'var(--bg-track)',
         nota: 'Necesitamos este dato para evaluar la cuota.',
       };
     }
@@ -20,6 +23,7 @@
       return {
         etiqueta: 'Cuota dentro de referencia',
         color: 'var(--success-text)',
+        arcoColor: 'var(--success)',
         nota: 'La cuota usa hasta 30% de tus ingresos mensuales.',
       };
     }
@@ -27,12 +31,14 @@
       return {
         etiqueta: 'Cuota exige atención',
         color: 'var(--warning-text)',
+        arcoColor: 'var(--warning)',
         nota: 'La cuota representa entre 30% y 40% de tus ingresos.',
       };
     }
     return {
       etiqueta: 'Cuota de alta presión',
       color: 'var(--danger-text)',
+      arcoColor: 'var(--danger)',
       nota: 'La cuota supera 40% de tus ingresos; revisa el plazo o el monto.',
     };
   }
@@ -43,18 +49,24 @@
   function inicializarPaginaAnalisis(contenedor, acciones) {
     contenedorAnalisis = contenedor;
     contenedor.innerHTML = `
-      <main class="p-3 sm:p-4 lg:p-5 max-w-[1160px] w-full mx-auto space-y-3.5">
-        <section class="panel-tarjeta p-4">
-          <div class="flex flex-wrap items-start justify-between gap-2.5 border-b pb-3" style="border-color: var(--border)">
+      <main class="p-4 sm:p-6 max-w-[1120px] w-full mx-auto space-y-6">
+        <section class="space-y-2.5">
+          <div class="flex flex-wrap items-end justify-between gap-3 px-0.5">
             <div>
-              <h1 class="text-[17px] sm:text-[18px] font-extrabold">Análisis de capacidad de pago</h1>
-              <p class="text-[13.5px] font-medium mt-0.5" style="color: var(--text-subtle)">
-                Evalúa si puedes sostener la <strong>cuota completa</strong>, no solo el costo financiero.
+              <h1 class="text-[18px] font-semibold tracking-tight" style="color: var(--text-primary)">Capacidad de pago</h1>
+              <p class="text-[13px] mt-0.5" style="color: var(--text-muted)">
+                Evalúa si puedes sostener la <span class="font-medium" style="color: var(--text-secondary)">cuota completa</span>, no solo el costo financiero.
               </p>
             </div>
-            <label class="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto text-[14px] font-bold" style="color: var(--text-muted)">
-              <span>Ingreso mensual</span>
-              <span class="flex items-center gap-1.5">
+          </div>
+
+          <div class="group-card overflow-hidden">
+            <div class="group-row flex-wrap">
+              <div>
+                <p class="text-[13.5px] font-medium" style="color: var(--text-strong)">Ingreso mensual neto</p>
+                <p class="text-[12px] mt-0.5" style="color: var(--text-muted)">Base para calcular el porcentaje comprometido por la cuota.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
                 <input
                   type="number"
                   inputmode="decimal"
@@ -62,76 +74,82 @@
                   min="0"
                   step="100"
                   value="0"
-                  class="w-28 h-9 sm:h-8 px-2 rounded-lg text-right text-[14px] font-bold tabular-nums outline-none border"
-                  style="background: var(--surface-2); border-color: var(--border); color: var(--text)"
+                  class="input-caja w-36 h-8 px-2.5 text-right text-[13px] tabular-nums"
                 />
-                <span class="text-[12px] font-semibold" style="color: var(--text-subtle)">Bs/mes</span>
-              </span>
-            </label>
-          </div>
+                <span class="text-[11.5px] font-medium" style="color: var(--text-subtle)">Bs/mes</span>
+              </div>
+            </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
-            <div class="p-3.5 rounded-xl border min-w-0" style="background: var(--surface-2); border-color: var(--border)">
-              <p class="text-[13px] font-semibold" style="color: var(--text-subtle)">Cuota mensual requerida</p>
-              <p id="capacidad-cuota" class="mt-1 text-[23px] sm:text-[26px] font-extrabold tabular-nums whitespace-nowrap truncate"></p>
+            <div class="grid grid-cols-1 sm:grid-cols-3" style="border-top: 1px solid var(--border-divider); background: var(--bg-group-solid)">
+              <div class="p-4 min-w-0">
+                <p class="text-[12px]" style="color: var(--text-muted)">Cuota mensual requerida</p>
+                <p id="capacidad-cuota" class="mt-1 text-[22px] font-semibold tabular-nums whitespace-nowrap truncate" style="color: var(--text-primary)"></p>
+              </div>
+              <div class="p-4 min-w-0 sm:border-l" style="border-color: var(--border-divider)">
+                <p class="text-[12px]" style="color: var(--text-muted)">Ingreso restante tras cuota</p>
+                <p id="capacidad-restante" class="mt-1 text-[22px] font-semibold tabular-nums whitespace-nowrap truncate" style="color: var(--text-primary)"></p>
+              </div>
+              <div class="p-4 min-w-0 sm:border-l" style="border-color: var(--border-divider)">
+                <p class="text-[12px]" style="color: var(--text-muted)">Estado</p>
+                <p id="capacidad-estado" class="mt-1 text-[16px] font-semibold"></p>
+              </div>
             </div>
-            <div class="p-3.5 rounded-xl border min-w-0" style="background: var(--surface-2); border-color: var(--border)">
-              <p class="text-[13px] font-semibold" style="color: var(--text-subtle)">Ingreso restante tras cuota</p>
-              <p id="capacidad-restante" class="mt-1 text-[23px] sm:text-[26px] font-extrabold tabular-nums whitespace-nowrap truncate"></p>
-            </div>
-            <div class="p-3.5 rounded-xl border min-w-0" style="background: var(--surface-2); border-color: var(--border)">
-              <p class="text-[13px] font-semibold" style="color: var(--text-subtle)">Estado</p>
-              <p id="capacidad-estado" class="mt-1 text-[17px] sm:text-[18px] font-extrabold"></p>
-            </div>
-          </div>
 
-          <div class="mt-3 p-3.5 rounded-xl border" style="background: var(--surface-2); border-color: var(--border)">
-            <div class="flex justify-between gap-2 text-[14px] font-bold">
-              <span>Proporción de ingresos destinada a la cuota</span>
-              <span id="capacidad-porcentaje" class="tabular-nums"></span>
+            <div class="group-row flex-wrap" style="border-top: 1px solid var(--border-divider)">
+              <div class="min-w-0 flex-1">
+                <p class="text-[13px] font-medium" style="color: var(--text-strong)">Proporción de ingresos destinada a la cuota</p>
+                <div class="h-1.5 mt-2.5 rounded-full overflow-hidden max-w-md" style="background: var(--bg-track)" aria-label="Porcentaje de ingreso destinado a la cuota">
+                  <div id="capacidad-barra" class="h-full rounded-full transition-all duration-300"></div>
+                </div>
+                <p id="capacidad-nota" class="mt-1.5 text-[12px]" style="color: var(--text-muted)"></p>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <span id="capacidad-porcentaje" class="text-[13px] font-semibold tabular-nums"></span>
+                <svg class="anillo-progreso w-7 h-7" viewBox="0 0 26 26" aria-hidden="true">
+                  <circle class="anillo-pista" cx="13" cy="13" r="10"></circle>
+                  <circle id="capacidad-anillo" class="anillo-arco" cx="13" cy="13" r="10" stroke-dasharray="${CIRCUNFERENCIA_ANILLO}" stroke-dashoffset="${CIRCUNFERENCIA_ANILLO}"></circle>
+                </svg>
+              </div>
             </div>
-            <div class="h-3 mt-2 rounded-full overflow-hidden bg-[var(--surface-3)]" aria-label="Porcentaje de ingreso destinado a la cuota">
-              <div id="capacidad-barra" class="h-full rounded-full transition-all duration-300"></div>
-            </div>
-            <p id="capacidad-nota" class="mt-2 text-[13px] font-medium" style="color: var(--text-subtle)"></p>
           </div>
         </section>
 
-        <section id="seccion-escenarios" class="panel-tarjeta overflow-hidden">
-          <div class="p-4 border-b flex flex-wrap items-center justify-between gap-2.5" style="border-color: var(--border)">
+        <section id="seccion-escenarios" class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2.5 px-0.5">
             <div>
-              <h2 class="text-[16px] sm:text-[17px] font-extrabold">Comparación de escenarios</h2>
-              <p class="text-[13px] font-medium mt-0.5" style="color: var(--text-subtle)">
+              <h2 class="text-[14px] font-semibold" style="color: var(--text-primary)">Comparación de escenarios</h2>
+              <p class="text-[12px] mt-0.5" style="color: var(--text-muted)">
                 Guarda hasta tres alternativas y compáralas con el escenario actual.
               </p>
             </div>
             <button
               type="button"
               id="boton-guardar-escenario"
-              class="w-full sm:w-auto h-9 px-3.5 rounded-lg text-[13.5px] font-bold inline-flex items-center justify-center gap-1.5 disabled:opacity-40 active:scale-95 transition-transform"
-              style="background: var(--accent); color: var(--accent-contrast)"
+              class="btn-primario w-full sm:w-auto h-8 px-3.5 inline-flex items-center justify-center gap-1.5"
             >
               ${obtenerIconoSvg('agregar', 'w-4 h-4')} Guardar escenario actual
             </button>
           </div>
 
-          <div id="lista-tarjetas-escenarios" class="md:hidden divide-y" style="border-color: var(--border)"></div>
+          <div class="group-card overflow-hidden">
+            <div id="lista-tarjetas-escenarios" class="md:hidden"></div>
 
-          <div class="hidden md:block overflow-x-auto barra-desplazamiento">
-            <table class="w-full min-w-[820px] text-left text-[13.5px] sm:text-[14px]">
-              <thead style="background: var(--surface-2); color: var(--text-subtle)" class="text-[12px] font-bold uppercase tracking-wider">
-                <tr>
-                  <th class="px-3.5 py-2.5">Escenario</th>
-                  <th class="px-3.5 py-2.5">Monto / tasa</th>
-                  <th class="px-3.5 py-2.5">Permanencia</th>
-                  <th class="px-3.5 py-2.5">Cuota</th>
-                  <th class="px-3.5 py-2.5">Ahorro vs. alquiler</th>
-                  <th class="px-3.5 py-2.5">Efectivo al salir</th>
-                  <th class="px-3.5 py-2.5"></th>
-                </tr>
-              </thead>
-              <tbody id="cuerpo-tabla-escenarios"></tbody>
-            </table>
+            <div class="hidden md:block overflow-x-auto barra-desplazamiento">
+              <table class="w-full min-w-[820px] text-left text-[13px]">
+                <thead style="background: var(--bg-thead); color: var(--text-subtle); border-bottom: 1px solid var(--border-divider)" class="text-[10.5px] font-medium uppercase tracking-wider">
+                  <tr>
+                    <th class="px-4 py-2.5">Escenario</th>
+                    <th class="px-4 py-2.5">Monto / tasa</th>
+                    <th class="px-4 py-2.5">Permanencia</th>
+                    <th class="px-4 py-2.5">Cuota</th>
+                    <th class="px-4 py-2.5">Ahorro vs. alquiler</th>
+                    <th class="px-4 py-2.5">Efectivo al salir</th>
+                    <th class="px-4 py-2.5"></th>
+                  </tr>
+                </thead>
+                <tbody id="cuerpo-tabla-escenarios"></tbody>
+              </table>
+            </div>
           </div>
         </section>
       </main>
@@ -144,6 +162,7 @@
       estado: contenedor.querySelector('#capacidad-estado'),
       porcentaje: contenedor.querySelector('#capacidad-porcentaje'),
       barra: contenedor.querySelector('#capacidad-barra'),
+      anillo: contenedor.querySelector('#capacidad-anillo'),
       nota: contenedor.querySelector('#capacidad-nota'),
       botonGuardar: contenedor.querySelector('#boton-guardar-escenario'),
       seccionEscenarios: contenedor.querySelector('#seccion-escenarios'),
@@ -192,7 +211,12 @@
     referencias.porcentaje.textContent = proporcionCuota === null ? '—' : `${proporcionCuota.toFixed(1)}%`;
     referencias.porcentaje.style.color = capacidad.color;
     referencias.barra.style.width = `${Math.min(proporcionCuota || 0, 100)}%`;
-    referencias.barra.style.background = capacidad.color;
+    referencias.barra.style.background = capacidad.arcoColor;
+    if (referencias.anillo) {
+      const fraccion = Math.min(Math.max((proporcionCuota || 0) / 100, 0), 1);
+      referencias.anillo.style.strokeDashoffset = String(CIRCUNFERENCIA_ANILLO * (1 - fraccion));
+      referencias.anillo.style.stroke = capacidad.arcoColor;
+    }
     referencias.nota.textContent = capacidad.nota;
 
     referencias.botonGuardar.disabled = escenariosGuardados.length >= 3;
@@ -203,21 +227,21 @@
         const esActual = indice === 0;
         const ahorroPositivo = escenario.ahorroTotal >= 0;
         return `
-          <tr class="border-t" style="border-color: var(--border); background: ${esActual ? 'var(--accent-soft)' : 'transparent'}">
-            <td class="px-3.5 py-3 font-bold whitespace-nowrap">
-              ${escaparHtml(escenario.nombre)}${esActual ? '<span class="ml-1.5 text-[11.5px] font-bold" style="color: var(--info-text)">ACTUAL</span>' : ''}
+          <tr class="transition-colors hover:bg-[var(--bg-row-hover)]" style="border-top: 1px solid var(--border-divider); background: ${esActual ? 'var(--accent-blue-soft)' : 'transparent'}">
+            <td class="px-4 py-3 font-medium whitespace-nowrap" style="color: var(--text-primary)">
+              ${escaparHtml(escenario.nombre)}${esActual ? '<span class="estado-badge info ml-2">Actual</span>' : ''}
             </td>
-            <td class="px-3.5 py-3 tabular-nums font-semibold whitespace-nowrap">${formatearMoneda(escenario.monto)} · ${escenario.tasaAnual}%</td>
-            <td class="px-3.5 py-3 font-semibold whitespace-nowrap">${escenario.mesSalida} meses</td>
-            <td class="px-3.5 py-3 tabular-nums font-bold whitespace-nowrap">${formatearMoneda(escenario.cuotaMensual)}</td>
-            <td class="px-3.5 py-3 tabular-nums font-bold whitespace-nowrap" style="color: ${ahorroPositivo ? 'var(--success-text)' : 'var(--warning-text)'}">
+            <td class="px-4 py-3 tabular-nums whitespace-nowrap" style="color: var(--text-secondary)">${formatearMoneda(escenario.monto)} · ${escenario.tasaAnual}%</td>
+            <td class="px-4 py-3 whitespace-nowrap" style="color: var(--text-secondary)">${escenario.mesSalida} meses</td>
+            <td class="px-4 py-3 tabular-nums font-medium whitespace-nowrap" style="color: var(--text-primary)">${formatearMoneda(escenario.cuotaMensual)}</td>
+            <td class="px-4 py-3 tabular-nums font-medium whitespace-nowrap" style="color: ${ahorroPositivo ? 'var(--success-text)' : 'var(--warning-text)'}">
               ${ahorroPositivo ? '+' : '−'}${formatearMoneda(Math.abs(escenario.ahorroTotal))}
             </td>
-            <td class="px-3.5 py-3 tabular-nums font-bold whitespace-nowrap">${formatearMoneda(escenario.recuperado)}</td>
-            <td class="px-3.5 py-3 whitespace-nowrap">
+            <td class="px-4 py-3 tabular-nums font-medium whitespace-nowrap" style="color: var(--text-primary)">${formatearMoneda(escenario.recuperado)}</td>
+            <td class="px-4 py-3 whitespace-nowrap text-right">
               ${
                 !esActual
-                  ? `<button type="button" data-quitar-escenario="${escaparHtml(escenario.id)}" class="text-[13px] font-bold" style="color: var(--danger-text)">Quitar</button>`
+                  ? `<button type="button" data-quitar-escenario="${escaparHtml(escenario.id)}" class="btn-tonal btn-tonal-pill px-2.5 py-1 text-[11.5px]" style="color: var(--danger-text)">Quitar</button>`
                   : ''
               }
             </td>
@@ -231,23 +255,23 @@
         const esActual = indice === 0;
         const ahorroPositivo = escenario.ahorroTotal >= 0;
         return `
-          <article class="p-3.5 space-y-2.5 border-t first:border-t-0" style="border-color: var(--border); background: ${esActual ? 'var(--accent-soft)' : 'transparent'}">
+          <article class="p-4 space-y-2.5 first:border-t-0" style="border-top: 1px solid var(--border-divider); background: ${esActual ? 'var(--accent-blue-soft)' : 'transparent'}">
             <div class="flex items-center justify-between gap-2">
-              <div class="font-bold text-[14.5px]">
-                ${escaparHtml(escenario.nombre)}${esActual ? '<span class="ml-1.5 text-[12px] font-bold" style="color: var(--info-text)">ACTUAL</span>' : ''}
+              <div class="font-medium text-[13.5px]" style="color: var(--text-primary)">
+                ${escaparHtml(escenario.nombre)}${esActual ? '<span class="estado-badge info ml-2">Actual</span>' : ''}
               </div>
               ${
                 !esActual
-                  ? `<button type="button" data-quitar-escenario="${escaparHtml(escenario.id)}" class="px-2.5 py-1 rounded border text-[12.5px] font-bold" style="border-color: var(--danger-border); color: var(--danger-text)">Quitar</button>`
+                  ? `<button type="button" data-quitar-escenario="${escaparHtml(escenario.id)}" class="btn-tonal btn-tonal-pill px-2.5 py-1 text-[11.5px]" style="color: var(--danger-text)">Quitar</button>`
                   : ''
               }
             </div>
-            <div class="grid grid-cols-2 gap-2.5 text-[13.5px]">
-              <div class="min-w-0"><span class="block text-[12px] font-semibold" style="color: var(--text-subtle)">Monto / tasa</span><strong ${atributoMontoRecortable(`${formatearMoneda(escenario.monto)} · ${escenario.tasaAnual}%`)} class="block tabular-nums whitespace-nowrap truncate">${formatearMoneda(escenario.monto)} · ${escenario.tasaAnual}%</strong></div>
-              <div class="min-w-0"><span class="block text-[12px] font-semibold" style="color: var(--text-subtle)">Permanencia</span><strong>${escenario.mesSalida} meses</strong></div>
-              <div class="min-w-0"><span class="block text-[12px] font-semibold" style="color: var(--text-subtle)">Cuota</span><strong ${atributoMontoRecortable(formatearMoneda(escenario.cuotaMensual))} class="block tabular-nums whitespace-nowrap truncate">${formatearMoneda(escenario.cuotaMensual)}</strong></div>
-              <div class="min-w-0"><span class="block text-[12px] font-semibold" style="color: var(--text-subtle)">Ahorro vs. alquiler</span><strong ${atributoMontoRecortable(`${ahorroPositivo ? '+' : '−'}${formatearMoneda(Math.abs(escenario.ahorroTotal))}`)} class="block tabular-nums whitespace-nowrap truncate" style="color: ${ahorroPositivo ? 'var(--success-text)' : 'var(--warning-text)'}">${ahorroPositivo ? '+' : '−'}${formatearMoneda(Math.abs(escenario.ahorroTotal))}</strong></div>
-              <div class="col-span-2 min-w-0"><span class="block text-[12px] font-semibold" style="color: var(--text-subtle)">Efectivo al salir</span><strong ${atributoMontoRecortable(formatearMoneda(escenario.recuperado))} class="block tabular-nums whitespace-nowrap truncate">${formatearMoneda(escenario.recuperado)}</strong></div>
+            <div class="grid grid-cols-2 gap-2.5 text-[12.5px]">
+              <div class="min-w-0"><span class="block text-[11px]" style="color: var(--text-muted)">Monto / tasa</span><strong ${atributoMontoRecortable(`${formatearMoneda(escenario.monto)} · ${escenario.tasaAnual}%`)} class="block font-medium tabular-nums whitespace-nowrap truncate" style="color: var(--text-secondary)">${formatearMoneda(escenario.monto)} · ${escenario.tasaAnual}%</strong></div>
+              <div class="min-w-0"><span class="block text-[11px]" style="color: var(--text-muted)">Permanencia</span><strong class="font-medium" style="color: var(--text-secondary)">${escenario.mesSalida} meses</strong></div>
+              <div class="min-w-0"><span class="block text-[11px]" style="color: var(--text-muted)">Cuota</span><strong ${atributoMontoRecortable(formatearMoneda(escenario.cuotaMensual))} class="block font-medium tabular-nums whitespace-nowrap truncate" style="color: var(--text-primary)">${formatearMoneda(escenario.cuotaMensual)}</strong></div>
+              <div class="min-w-0"><span class="block text-[11px]" style="color: var(--text-muted)">Ahorro vs. alquiler</span><strong ${atributoMontoRecortable(`${ahorroPositivo ? '+' : '−'}${formatearMoneda(Math.abs(escenario.ahorroTotal))}`)} class="block font-medium tabular-nums whitespace-nowrap truncate" style="color: ${ahorroPositivo ? 'var(--success-text)' : 'var(--warning-text)'}">${ahorroPositivo ? '+' : '−'}${formatearMoneda(Math.abs(escenario.ahorroTotal))}</strong></div>
+              <div class="col-span-2 min-w-0"><span class="block text-[11px]" style="color: var(--text-muted)">Efectivo al salir</span><strong ${atributoMontoRecortable(formatearMoneda(escenario.recuperado))} class="block font-medium tabular-nums whitespace-nowrap truncate" style="color: var(--text-primary)">${formatearMoneda(escenario.recuperado)}</strong></div>
             </div>
           </article>
         `;

@@ -12,10 +12,11 @@
     elementoTooltip.id = 'tooltip-monto-completo';
     elementoTooltip.role = 'tooltip';
     elementoTooltip.className =
-      'fixed z-[70] pointer-events-none px-3 py-1.5 rounded-lg border text-[13.5px] font-extrabold tabular-nums shadow-xl transition-opacity duration-150 opacity-0 hidden';
-    elementoTooltip.style.background = 'var(--surface-3)';
-    elementoTooltip.style.borderColor = 'var(--border-strong)';
-    elementoTooltip.style.color = 'var(--text)';
+      'fixed z-[70] pointer-events-none px-3 py-1.5 rounded-[8px] text-[12px] font-semibold tabular-nums transition-opacity duration-150 opacity-0 hidden';
+    elementoTooltip.style.background = 'var(--bg-modal)';
+    elementoTooltip.style.border = '1px solid var(--border-control)';
+    elementoTooltip.style.boxShadow = 'var(--shadow-modal)';
+    elementoTooltip.style.color = 'var(--text-primary)';
     document.body.appendChild(elementoTooltip);
     return elementoTooltip;
   }

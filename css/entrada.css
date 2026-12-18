@@ -1,221 +1,593 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ================================================================
-   SISTEMA DE DISEÑO FUNCIONALISTA: ALTO CONTRASTE Y DENSIDAD ÓPTIMA
+   DARK UI & GLASS MINIMAL DESIGN SYSTEM (Diseno_SKILL.md)
+   Variante A — Capas Oscuras Sobrias (base para dashboards,
+   sidebars, paneles, tablas y modales) con acento Azul Eléctrico.
    ================================================================ */
 :root,
 [data-theme="dark"] {
-  --bg: #09090b;
-  --sidebar-bg: #111115;
-  --surface: #16161b;
-  --surface-2: #1f1f26;
-  --surface-3: #292934;
-  --surface-hover: #24242f;
-  --border: rgba(255, 255, 255, 0.10);
-  --border-strong: rgba(255, 255, 255, 0.20);
-  --track: rgba(255, 255, 255, 0.15);
+  color-scheme: dark;
 
-  --text: #f8f8fa;
-  --text-muted: #b8b8ca;
-  --text-subtle: #8e8ea2;
+  /* Superficies sólidas por capas (Variante A) */
+  --bg-app: #0a0a0c;
+  --bg-panel: #111114;
+  --bg-sidebar: #18181b;
+  --bg-group: rgba(255, 255, 255, 0.025);
+  --bg-group-solid: #0d0d10;
+  --bg-nav-active: rgba(255, 255, 255, 0.08);
+  --bg-btn-tonal: #2a2a2e;
+  --bg-btn-tonal-hover: #35353a;
+  --bg-composer: #1f1f23;
+  --bg-input: rgba(255, 255, 255, 0.03);
+  --bg-track: rgba(255, 255, 255, 0.14);
+  --bg-kbd: rgba(255, 255, 255, 0.10);
+  --bg-thead: #161619;
+  --bg-row-hover: rgba(255, 255, 255, 0.04);
+  --bg-modal: #18181b;
+  --bg-backdrop: rgba(10, 10, 12, 0.78);
 
-  --accent: #ffffff;
-  --accent-contrast: #09090b;
-  --accent-soft: rgba(255, 255, 255, 0.08);
+  /* Aliases semánticos usados por la app */
+  --bg: var(--bg-panel);
+  --sidebar-bg: var(--bg-sidebar);
+  --surface: var(--bg-group);
+  --surface-2: var(--bg-group-solid);
+  --surface-3: var(--bg-composer);
+  --surface-hover: var(--bg-row-hover);
+  --track: var(--bg-track);
 
-  --success: #10b981;
-  --success-bg: rgba(16, 185, 129, 0.14);
-  --success-border: rgba(16, 185, 129, 0.35);
-  --success-text: #34d399;
+  /* Texto (opacidades sobre blanco) */
+  --text-primary: rgba(255, 255, 255, 0.96);
+  --text-strong: rgba(255, 255, 255, 0.90);
+  --text-secondary: rgba(255, 255, 255, 0.72);
+  --text-muted: rgba(255, 255, 255, 0.50);
+  --text-subtle: rgba(255, 255, 255, 0.40);
 
-  --warning: #f59e0b;
-  --warning-bg: rgba(245, 158, 11, 0.14);
-  --warning-border: rgba(245, 158, 11, 0.35);
-  --warning-text: #fbbf24;
+  --text: var(--text-primary);
+
+  /* Bordes y divisores */
+  --border-divider: rgba(255, 255, 255, 0.06);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-control: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  --border: var(--border-subtle);
+
+  /* Acento principal único: Azul Eléctrico */
+  --accent-blue: #2563eb;
+  --accent-blue-hover: #3b82f6;
+  --accent-blue-link: #60a5fa;
+  --accent-blue-text: #93c5fd;
+  --accent-blue-soft: rgba(59, 130, 246, 0.14);
+  --accent-blue-border: rgba(59, 130, 246, 0.45);
+  --accent-blue-ring: rgba(59, 130, 246, 0.28);
+
+  --accent: var(--accent-blue);
+  --accent-contrast: #ffffff;
+  --accent-soft: var(--accent-blue-soft);
+
+  /* Estados semánticos */
+  --success: #4ade80;
+  --success-text: #b7ffca;
+  --success-bg: rgba(46, 204, 113, 0.14);
+  --success-border: rgba(46, 204, 113, 0.35);
+
+  /* Ámbar reservado exclusivamente para advertencias/costo financiero */
+  --warning: rgb(255, 166, 0);
+  --warning-text: #ffd38a;
+  --warning-bg: rgba(255, 166, 0, 0.12);
+  --warning-border: rgba(255, 166, 0, 0.35);
 
   --danger: #ef4444;
-  --danger-bg: rgba(239, 68, 68, 0.14);
+  --danger-text: rgb(255, 110, 110);
+  --danger-bg: rgba(239, 68, 68, 0.12);
   --danger-border: rgba(239, 68, 68, 0.35);
-  --danger-text: #f87171;
 
-  --info: #3b82f6;
-  --info-bg: rgba(59, 130, 246, 0.14);
-  --info-border: rgba(59, 130, 246, 0.35);
-  --info-text: #60a5fa;
+  --info-text: var(--accent-blue-link);
+  --info-bg: var(--accent-blue-soft);
+  --info-border: var(--accent-blue-border);
 
-  --hero-bg: linear-gradient(135deg, #022c22 0%, #064e3b 60%, #047857 100%);
-  --hero-text: #ecfdf5;
-  --hero-muted: #a7f3d0;
-  --hero-badge: rgba(255, 255, 255, 0.18);
+  /* Alto contraste invertido */
+  --inverted-bg: #ffffff;
+  --inverted-fg: #0a0a0c;
 
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.55);
+  /* Sombras (contención estricta: cero glow en variante sólida) */
+  --shadow-none: none;
+  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.55);
 
-  color-scheme: dark;
+  /* Radios */
+  --radius-modal: 14px;
+  --radius-group: 12px;
+  --radius-control: 8px;
+  --radius-badge: 10px;
+  --radius-pill: 9999px;
+
+  /* Tipografía */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Movimiento */
+  --ease-ui: ease;
+  --dur-fast: 0.2s;
+  --dur-mid: 0.25s;
 }
 
+/* Variante clara sobria equivalente (mantiene soporte de "Cambiar tema") */
 [data-theme="light"] {
-  --bg: #f8fafc;
-  --sidebar-bg: #f1f5f9;
-  --surface: #ffffff;
-  --surface-2: #f8fafc;
-  --surface-3: #e2e8f0;
-  --surface-hover: #edf2f7;
-  --border: rgba(15, 23, 42, 0.10);
-  --border-strong: rgba(15, 23, 42, 0.20);
-  --track: rgba(15, 23, 42, 0.14);
+  color-scheme: light;
 
-  --text: #0f172a;
-  --text-muted: #334155;
-  --text-subtle: #475569;
+  --bg-app: #f4f4f5;
+  --bg-panel: #fafafa;
+  --bg-sidebar: #f1f1f3;
+  --bg-group: #ffffff;
+  --bg-group-solid: #f4f4f5;
+  --bg-nav-active: rgba(10, 10, 12, 0.07);
+  --bg-btn-tonal: #e8e8ec;
+  --bg-btn-tonal-hover: #dcdce2;
+  --bg-composer: #ffffff;
+  --bg-input: #ffffff;
+  --bg-track: rgba(10, 10, 12, 0.14);
+  --bg-kbd: rgba(10, 10, 12, 0.07);
+  --bg-thead: #f1f1f3;
+  --bg-row-hover: rgba(10, 10, 12, 0.035);
+  --bg-modal: #ffffff;
+  --bg-backdrop: rgba(10, 10, 12, 0.45);
 
-  --accent: #0f172a;
+  --bg: var(--bg-panel);
+  --sidebar-bg: var(--bg-sidebar);
+  --surface: var(--bg-group);
+  --surface-2: var(--bg-group-solid);
+  --surface-3: var(--bg-composer);
+  --surface-hover: var(--bg-row-hover);
+  --track: var(--bg-track);
+
+  --text-primary: rgba(10, 10, 12, 0.94);
+  --text-strong: rgba(10, 10, 12, 0.86);
+  --text-secondary: rgba(10, 10, 12, 0.68);
+  --text-muted: rgba(10, 10, 12, 0.56);
+  --text-subtle: rgba(10, 10, 12, 0.44);
+
+  --text: var(--text-primary);
+
+  --border-divider: rgba(10, 10, 12, 0.07);
+  --border-subtle: rgba(10, 10, 12, 0.10);
+  --border-control: rgba(10, 10, 12, 0.16);
+  --border-strong: rgba(10, 10, 12, 0.24);
+
+  --border: var(--border-subtle);
+
+  --accent-blue: #2563eb;
+  --accent-blue-hover: #1d4ed8;
+  --accent-blue-link: #2563eb;
+  --accent-blue-text: #1d4ed8;
+  --accent-blue-soft: rgba(37, 99, 235, 0.09);
+  --accent-blue-border: rgba(37, 99, 235, 0.30);
+  --accent-blue-ring: rgba(37, 99, 235, 0.22);
+
+  --accent: var(--accent-blue);
   --accent-contrast: #ffffff;
-  --accent-soft: rgba(15, 23, 42, 0.06);
+  --accent-soft: var(--accent-blue-soft);
 
-  --success: #059669;
-  --success-bg: rgba(5, 150, 105, 0.10);
-  --success-border: rgba(5, 150, 105, 0.30);
-  --success-text: #065f46;
+  --success: #16a34a;
+  --success-text: #15803d;
+  --success-bg: rgba(22, 163, 74, 0.10);
+  --success-border: rgba(22, 163, 74, 0.28);
 
   --warning: #d97706;
+  --warning-text: #b45309;
   --warning-bg: rgba(217, 119, 6, 0.10);
-  --warning-border: rgba(217, 119, 6, 0.30);
-  --warning-text: #854d0e;
+  --warning-border: rgba(217, 119, 6, 0.28);
 
   --danger: #dc2626;
-  --danger-bg: rgba(220, 38, 38, 0.10);
-  --danger-border: rgba(220, 38, 38, 0.30);
-  --danger-text: #991b1b;
+  --danger-text: #b91c1c;
+  --danger-bg: rgba(220, 38, 38, 0.09);
+  --danger-border: rgba(220, 38, 38, 0.28);
 
-  --info: #2563eb;
-  --info-bg: rgba(37, 99, 235, 0.10);
-  --info-border: rgba(37, 99, 235, 0.30);
-  --info-text: #1e40af;
+  --info-text: var(--accent-blue-link);
+  --info-bg: var(--accent-blue-soft);
+  --info-border: var(--accent-blue-border);
 
-  --hero-bg: linear-gradient(135deg, #064e3b 0%, #047857 60%, #059669 100%);
-  --hero-text: #ffffff;
-  --hero-muted: #d1fae5;
-  --hero-badge: rgba(255, 255, 255, 0.22);
+  --inverted-bg: #18181b;
+  --inverted-fg: #fafafa;
 
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.08);
-
-  color-scheme: light;
+  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.18);
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
+  font-size: 16px;
   -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.5;
-  color: var(--text);
-  background-color: var(--bg);
+  color: var(--text-primary);
+  background-color: var(--bg-panel);
   min-height: 100vh;
   min-height: 100dvh;
   overflow-x: hidden;
   padding-bottom: env(safe-area-inset-bottom);
-  transition: background-color 150ms ease, color 150ms ease;
+  transition: background-color var(--dur-fast) var(--ease-ui), color var(--dur-fast) var(--ease-ui);
 }
 
+button,
+label,
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Foco accesible (§8.2 Diseno_SKILL.md) */
+:focus-visible {
+  outline: 2px solid var(--accent-blue-hover);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ================================================================
+   SUPERFICIES Y GRUPOS DE FILAS (Variante A — Sólida)
+   ================================================================ */
+.group-card,
 .panel-tarjeta {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: var(--shadow-sm);
+  background: var(--bg-group);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-group);
+  box-shadow: var(--shadow-none);
 }
 
-.efecto-vidrio {
-  background-color: color-mix(in srgb, var(--surface) 88%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+.group-card-solid {
+  background: var(--bg-group-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-group);
 }
 
-/* Controles deslizantes adaptables (WebKit y Firefox) */
+.group-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+}
+
+.group-row + .group-row {
+  border-top: 1px solid var(--border-divider);
+}
+
+.panel-sidebar {
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.toolbar-superior {
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.micro-titulo {
+  font-size: 10.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-subtle);
+}
+
+/* ================================================================
+   TAXONOMÍA DE BOTONES (§5.3 Diseno_SKILL.md)
+   ================================================================ */
+.btn-tonal {
+  background: var(--bg-btn-tonal);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  color: var(--text-strong);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-ui), border-color var(--dur-fast) var(--ease-ui), color var(--dur-fast) var(--ease-ui);
+}
+
+.btn-tonal:hover:not(:disabled) {
+  background: var(--bg-btn-tonal-hover);
+  border-color: var(--border-control);
+  color: var(--text-primary);
+}
+
+.btn-tonal:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-tonal-pill {
+  border-radius: var(--radius-pill);
+}
+
+.btn-primario {
+  background: var(--accent-blue);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-ui), opacity var(--dur-fast) var(--ease-ui);
+}
+
+.btn-primario:hover:not(:disabled) {
+  background: var(--accent-blue-hover);
+}
+
+.btn-primario:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.btn-cta-outlined {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-control);
+  border-radius: 10px;
+  color: var(--text-strong);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-ui), border-color var(--dur-fast) var(--ease-ui);
+}
+
+.btn-cta-outlined:hover:not(:disabled) {
+  background: var(--bg-nav-active);
+  border-color: var(--border-strong);
+}
+
+.btn-icono {
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-ui), color var(--dur-fast) var(--ease-ui);
+}
+
+.btn-icono:hover:not(:disabled) {
+  background: var(--bg-nav-active);
+  color: var(--text-primary);
+}
+
+/* ================================================================
+   SEGMENTED PILL TONAL (Variante A — §5.7 Diseno_SKILL.md)
+   ================================================================ */
+.segmented-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+}
+
+.segmented-pill button {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease-ui), color var(--dur-fast) var(--ease-ui);
+}
+
+.segmented-pill button:hover:not(.active) {
+  color: var(--text-primary);
+}
+
+.segmented-pill button.active {
+  background: var(--bg-btn-tonal);
+  color: var(--text-primary);
+}
+
+/* Ítem activo tonal para selectores en grid (atajos de permanencia) */
+.chip-selector {
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-ui), color var(--dur-fast) var(--ease-ui), border-color var(--dur-fast) var(--ease-ui);
+}
+
+.chip-selector:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .chip-selector:hover:not(.active) {
+  background: rgba(10, 10, 12, 0.04);
+}
+
+.chip-selector.active {
+  background: var(--bg-nav-active);
+  border-color: var(--border-control);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* ================================================================
+   INPUTS EN CAJA (§5.6 Diseno_SKILL.md)
+   ================================================================ */
+.input-caja {
+  background: var(--bg-input);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  color: var(--text-primary);
+  font-weight: 500;
+  outline: none;
+  transition: border-color var(--dur-fast) var(--ease-ui), box-shadow var(--dur-fast) var(--ease-ui);
+}
+
+.input-caja::placeholder {
+  color: var(--text-subtle);
+}
+
+.input-caja:hover {
+  border-color: var(--border-strong);
+}
+
+.input-caja:focus {
+  border-color: var(--accent-blue-hover);
+  box-shadow: 0 0 0 3px var(--accent-blue-ring);
+}
+
+/* ================================================================
+   BADGES Y CHIPS KBD (§5.9 Diseno_SKILL.md)
+   ================================================================ */
+.estado-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-badge);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid var(--border-control);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+}
+
+.estado-badge.ok {
+  color: var(--success-text);
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.estado-badge.info {
+  color: var(--accent-blue-text);
+  background: var(--accent-blue-soft);
+  border-color: var(--accent-blue-border);
+}
+
+.estado-badge.warn {
+  color: var(--warning-text);
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+}
+
+.estado-badge.danger {
+  color: var(--danger-text);
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+.kbd-chip {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-kbd);
+  color: var(--text-secondary);
+}
+
+/* ================================================================
+   SLIDER / CONTROL DE RANGO (§5.5 Diseno_SKILL.md)
+   Track 4px, recorrido azul sólido, thumb circular 13px sólido azul
+   ================================================================ */
 input[type="range"].deslizador-rango {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 36px;
+  height: 28px;
   background: transparent;
   cursor: pointer;
   touch-action: pan-x;
 }
 
 input[type="range"].deslizador-rango::-webkit-slider-runnable-track {
-  height: 6px;
-  border-radius: 9999px;
-  background: linear-gradient(to right, var(--accent) 0 var(--porcentaje, 0%), var(--track) var(--porcentaje, 0%) 100%);
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to right, var(--accent-blue-hover) 0 var(--porcentaje, 0%), var(--bg-track) var(--porcentaje, 0%) 100%);
 }
 
 input[type="range"].deslizador-rango::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 20px;
-  height: 20px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: var(--accent);
-  border: 3px solid var(--surface);
-  margin-top: -7px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
-  transition: transform 120ms ease;
+  background: var(--accent-blue-hover);
+  border: none;
+  margin-top: -5px;
+  transition: transform var(--dur-fast) var(--ease-ui), box-shadow var(--dur-fast) var(--ease-ui);
 }
 
 input[type="range"].deslizador-rango::-moz-range-track {
-  height: 6px;
-  border-radius: 9999px;
-  background: linear-gradient(to right, var(--accent) 0 var(--porcentaje, 0%), var(--track) var(--porcentaje, 0%) 100%);
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to right, var(--accent-blue-hover) 0 var(--porcentaje, 0%), var(--bg-track) var(--porcentaje, 0%) 100%);
 }
 
 input[type="range"].deslizador-rango::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: var(--accent);
-  border: 3px solid var(--surface);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
-  transition: transform 120ms ease;
+  background: var(--accent-blue-hover);
+  border: none;
+  transition: transform var(--dur-fast) var(--ease-ui), box-shadow var(--dur-fast) var(--ease-ui);
+}
+
+input[type="range"].deslizador-rango:hover::-webkit-slider-thumb,
+input[type="range"].deslizador-rango:hover::-moz-range-thumb {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22);
+}
+
+input[type="range"].deslizador-rango:focus-visible {
+  outline: none;
+}
+
+input[type="range"].deslizador-rango:focus-visible::-webkit-slider-thumb,
+input[type="range"].deslizador-rango:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px var(--accent-blue-ring);
 }
 
 input[type="range"].deslizador-rango:active::-webkit-slider-thumb,
 input[type="range"].deslizador-rango:active::-moz-range-thumb {
   transform: scale(1.15);
-}
-
-@media (min-width: 640px) {
-  input[type="range"].deslizador-rango {
-    height: 32px;
-  }
-
-  input[type="range"].deslizador-rango::-webkit-slider-runnable-track,
-  input[type="range"].deslizador-rango::-moz-range-track {
-    height: 5px;
-  }
-
-  input[type="range"].deslizador-rango::-webkit-slider-thumb,
-  input[type="range"].deslizador-rango::-moz-range-thumb {
-    width: 18px;
-    height: 18px;
-  }
-
-  input[type="range"].deslizador-rango::-webkit-slider-thumb {
-    margin-top: -6.5px;
-  }
+  box-shadow: 0 0 0 5px var(--accent-blue-ring);
 }
 
 input[type="number"]::-webkit-outer-spin-button,
@@ -230,13 +602,36 @@ input[type="number"] {
   appearance: textfield;
 }
 
+/* ================================================================
+   ANILLO DE PROGRESO CIRCULAR (Donut Gauge — §5.9 Diseno_SKILL.md)
+   ================================================================ */
+.anillo-progreso {
+  transform: rotate(-90deg);
+}
+
+.anillo-pista {
+  fill: none;
+  stroke: var(--bg-track);
+  stroke-width: 2.5;
+}
+
+.anillo-arco {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--dur-mid) var(--ease-ui), stroke var(--dur-fast) var(--ease-ui);
+}
+
+/* ================================================================
+   SCROLLBAR DISCRETO
+   ================================================================ */
 .barra-desplazamiento {
   -webkit-overflow-scrolling: touch;
 }
 
 .barra-desplazamiento::-webkit-scrollbar {
-  height: 4px;
-  width: 4px;
+  height: 5px;
+  width: 5px;
 }
 
 .barra-desplazamiento::-webkit-scrollbar-track {
@@ -244,10 +639,13 @@ input[type="number"] {
 }
 
 .barra-desplazamiento::-webkit-scrollbar-thumb {
-  background: var(--track);
-  border-radius: 9999px;
+  background: var(--bg-track);
+  border-radius: var(--radius-pill);
 }
 
+/* ================================================================
+   IMPRESIÓN
+   ================================================================ */
 @media print {
   .sin-imprimir {
     display: none !important;
@@ -258,9 +656,12 @@ input[type="number"] {
     color: #000 !important;
   }
 
-  .panel-tarjeta {
+  .panel-tarjeta,
+  .group-card,
+  .group-card-solid {
     box-shadow: none !important;
     border: 1px solid #ddd !important;
+    background: #fff !important;
   }
 
   .contenedor-barra-lateral {
